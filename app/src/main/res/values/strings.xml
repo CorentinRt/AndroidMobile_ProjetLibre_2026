@@ -22,4 +22,8 @@
     <string name="choose_music_selectionprefix">Sélection</string>
     <string name="choose_music_cantgettitleerror">Aucun résultat...</string>
 
+    // User Infos Screen
+    <string name="user_infos_screen_stats_account_creation">Membre depuis</string>
+    <string name="user_infos_screen_stats_mood_count">Moods créés</string>
+
 </resources>

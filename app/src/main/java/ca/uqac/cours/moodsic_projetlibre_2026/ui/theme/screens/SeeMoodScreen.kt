@@ -32,13 +32,15 @@ fun SeeMoodScreen(
     modifier: Modifier = Modifier,
     track: DeezerTrack? = null,
     photoUri: Uri? = null,
-    userName: String = "UserName"
+    userName: String = "UserName",
+    userPhotoUri: Uri? = null
 ) {
     SeeMoodContent(
         modifier = modifier,
         track = track,
         photoUri = photoUri,
-        userName = userName
+        userName = userName,
+        userPhotoUri = userPhotoUri
     )
 }
 
@@ -60,7 +62,8 @@ fun SeeMoodContent(
     onTogglePlayTrack: () -> Unit = {},
     track: DeezerTrack? = null,
     photoUri: Uri? = null,
-    userName: String = "UserName"
+    userName: String = "UserName",
+    userPhotoUri: Uri? = null
 ){
     Column(
         modifier = modifier
@@ -75,7 +78,7 @@ fun SeeMoodContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(60.dp),
-                userPhotoUri = null,
+                userPhotoUri = userPhotoUri,
                 userName = userName
             )
 
