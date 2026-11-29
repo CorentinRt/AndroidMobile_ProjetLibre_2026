@@ -12,15 +12,11 @@ object SupabaseClientProvider {
         supabaseUrl = BuildConfig.SUPABASE_URL,
         supabaseKey = BuildConfig.SUPABASE_ANON_KEY
     ) {
-<<<<<<< Updated upstream
-        install(Auth)
-        install(Postgrest)
-        install(Storage)
-=======
         install(Auth){
             scheme = "monapp"
             host = "login"
         }
->>>>>>> Stashed changes
+        install(Postgrest)
+        install(Storage)
     }
 }
