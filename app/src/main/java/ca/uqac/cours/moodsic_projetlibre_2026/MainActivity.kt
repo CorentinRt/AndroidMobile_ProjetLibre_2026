@@ -1,5 +1,6 @@
 package ca.uqac.cours.moodsic_projetlibre_2026
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -15,14 +16,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.Moodsic_ProjetLibre_2026Theme
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.navigation.MoodSicApp
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.SettingsViewModel
+import io.github.jan.supabase.auth.handleDeeplinks
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        SupabaseClientProvider.client.handleDeeplinks(intent)
 
         enableEdgeToEdge()
 
@@ -80,4 +83,8 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
         Log.d("MAIN ACTIVITY" , "OnDestroy")
     }
-}
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        SupabaseClientProvider.client.handleDeeplinks(intent)
+    }}
