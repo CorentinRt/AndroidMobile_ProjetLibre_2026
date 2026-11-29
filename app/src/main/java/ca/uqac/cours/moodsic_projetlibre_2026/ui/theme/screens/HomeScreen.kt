@@ -1,6 +1,7 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.screens
 
 import android.Manifest
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,12 +18,15 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.rememberCameraState
+import org.maplibre.compose.location.LocationPuck
+import org.maplibre.compose.location.rememberDefaultLocationProvider
+import org.maplibre.compose.location.rememberUserLocationState
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.spatialk.geojson.Position
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, vm : HomeScreenViewModel){
+fun HomeScreen(modifier: Modifier = Modifier, vm: HomeScreenViewModel) {
     HomeScreenContent(modifier = modifier, vm)
 }
 
@@ -37,25 +41,37 @@ fun HomeScreenPreview(){
 */
 
 @Composable
-fun HomeScreenContent(modifier: Modifier = Modifier, vm :  HomeScreenViewModel){
+fun HomeScreenContent(modifier: Modifier = Modifier, vm: HomeScreenViewModel) {
     MapScreen(vm)
 }
 
 @Composable
-fun MapScreen(vm :  HomeScreenViewModel) {
-    val cameraState = rememberCameraState(firstPosition = CameraPosition(target = Position(longitude = 2.3522, latitude = 48.8566), zoom = 13.0))
-
-    //Demande de permission
+fun MapScreen(vm: HomeScreenViewModel) {
+    val cameraState = rememberCameraState(
+        firstPosition = CameraPosition(
+            target = Position(
+                longitude = 2.3522,
+                latitude = 48.8566
+            ), zoom = 13.0
+        )
+    )
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted -> vm.hasPermission = granted }
-
-    LaunchedEffect(Unit) {
-        if (!vm.hasPermission) launcher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { result ->
+        Log.d("LOC", "résultat de la demande : $result")
+        vm.hasPermission = result.values.any { it }
     }
 
-    // Récupère la position dès que la permission est accordée
-
+    LaunchedEffect(Unit) {
+        Log.d("LOC", "MapScreen composé, hasPermission = ${vm.hasPermission}")
+        if (!vm.hasPermission) {
+            Log.d("LOC", "lancement de la demande")
+            launcher.launch(arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            ))
+        }
+    }
 
     LaunchedEffect(vm.hasPermission) { vm.GetPosition(); }
     LaunchedEffect(vm.userPosition) { vm.CenterCamera(cameraState) }
@@ -64,5 +80,15 @@ fun MapScreen(vm :  HomeScreenViewModel) {
         modifier = Modifier.fillMaxSize(),
         baseStyle = BaseStyle.Uri("https://tiles.openfreemap.org/styles/liberty"),
         cameraState = cameraState
-    )
+    ) {
+        if (vm.hasPermission) {
+            val locationProvider = rememberDefaultLocationProvider()
+            val locationState = rememberUserLocationState(locationProvider)
+            LocationPuck(
+                idPrefix = "user-location",
+                locationState = locationState,
+                cameraState = cameraState
+            )
+        }
+    }
 }

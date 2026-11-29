@@ -5,6 +5,7 @@ import android.content.Context
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
+import android.util.Log
 import androidx.annotation.RequiresPermission
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -29,14 +30,20 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     var userPosition by  mutableStateOf<Position?>(null)
 
+
+
     @SuppressLint("MissingPermission")
     suspend fun GetPosition(){
+        Log.d("LOC", "GetPosition appelée, hasPermission=$hasPermission")
         if (hasPermission) {
+
             LocationServices.getFusedLocationProviderClient(context)
                 .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
                 .addOnSuccessListener { loc ->
+                    Log.d("LOC", "position reçue : $loc")
                     loc?.let { userPosition = Position(longitude = it.longitude, latitude = it.latitude) }
                 }
+                .addOnFailureListener { Log.e("LOC", "échec localisation", it) }
             }
         }
 
