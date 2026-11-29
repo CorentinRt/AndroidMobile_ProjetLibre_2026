@@ -1,6 +1,7 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels
 
 import android.content.Context
+import android.util.Log
 
 
 import androidx.credentials.CredentialManager
@@ -19,6 +20,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.BuildConfig
 import io.github.jan.supabase.annotations.SupabaseInternal
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.Google
+import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.providers.builtin.IDToken
 import kotlinx.coroutines.launch
 
@@ -31,6 +33,40 @@ class RegisterViewModel : ViewModel() {
 
     var errorMessage by mutableStateOf<String?>(null)
         private set
+
+
+    fun signUp(emailSaisi: String, mdpSaisi: String, onGoToHome: () -> Unit) {
+        Log.d("AUTH", "signUp cliqué, email=$emailSaisi, mdp=$mdpSaisi")
+        viewModelScope.launch {
+            try{
+                SupabaseClientProvider.client.auth.signUpWith(Email) {
+                    email = emailSaisi
+                    password = mdpSaisi
+                }
+            }
+            catch (e: Exception) {
+                Log.e("AUTH", "signUp failed", e)
+                errorMessage = e.message
+            }
+        }
+    }
+
+
+    fun signIn(emailSaisi: String, mdpSaisi: String , onGoToHome: () -> Unit) {
+        viewModelScope.launch {
+            try{
+                SupabaseClientProvider.client.auth.signInWith(Email) {
+                    email = emailSaisi
+                    password = mdpSaisi
+                }
+            }
+            catch (e: Exception) {
+                errorMessage = e.message
+            }
+            onGoToHome();
+        }
+    }
+
 
     fun signInWithGoogle(context: Context, onGoToHome: () -> Unit) {
         viewModelScope.launch {

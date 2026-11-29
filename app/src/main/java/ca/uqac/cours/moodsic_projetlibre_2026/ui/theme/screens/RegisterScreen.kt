@@ -72,8 +72,8 @@ fun RegisterScreen(registerViewModel : RegisterViewModel , onGoToHome: () -> Uni
             horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = onGoToHome) { Text("Sign Up") }
-            Button(onClick = onGoToHome) { Text("Sign In") }
+            Button(onClick = { registerViewModel.signUp(registerViewModel.email , registerViewModel.mdp , onGoToHome) }) { Text("Sign Up") }
+            Button(onClick = { registerViewModel.signIn(registerViewModel.email , registerViewModel.mdp , onGoToHome) }) { Text("Sign In") }
         }
             Button(onClick = {
                 registerViewModel.signInWithGoogle(context, onGoToHome);
