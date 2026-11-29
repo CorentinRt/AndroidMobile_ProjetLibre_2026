@@ -34,7 +34,6 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     @SuppressLint("MissingPermission")
     suspend fun GetPosition(){
-        Log.d("LOC", "GetPosition appelée, hasPermission=$hasPermission")
         if (hasPermission) {
 
             LocationServices.getFusedLocationProviderClient(context)

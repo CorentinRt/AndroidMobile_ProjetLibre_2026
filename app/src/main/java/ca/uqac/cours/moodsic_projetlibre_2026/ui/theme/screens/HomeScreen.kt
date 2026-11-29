@@ -16,6 +16,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.components.ScaffoldApp
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.HomeScreenViewModel
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
+import kotlinx.coroutines.delay
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.rememberCameraState
 import org.maplibre.compose.location.LocationPuck
@@ -24,6 +25,7 @@ import org.maplibre.compose.location.rememberUserLocationState
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.spatialk.geojson.Position
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier, vm: HomeScreenViewModel) {
@@ -63,7 +65,6 @@ fun MapScreen(vm: HomeScreenViewModel) {
     }
 
     LaunchedEffect(Unit) {
-        Log.d("LOC", "MapScreen composé, hasPermission = ${vm.hasPermission}")
         if (!vm.hasPermission) {
             Log.d("LOC", "lancement de la demande")
             launcher.launch(arrayOf(
