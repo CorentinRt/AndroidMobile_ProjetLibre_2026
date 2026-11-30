@@ -260,7 +260,7 @@ fun PhotoTakenActionsButtons(
     onConfirmPhotoClicked: () -> Unit = {}
 ) {
     Column(
-        modifier = modifier,
+        modifier = modifier.height(160.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly,
     ) {

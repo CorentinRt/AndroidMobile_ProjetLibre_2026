@@ -28,12 +28,54 @@ import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.RegisterViewMo
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.utilities.CustomAppButton
 
 @Composable
 fun RegisterScreen(registerViewModel : RegisterViewModel , onGoToHome: () -> Unit){
     val context = LocalContext.current
 
-    Column(modifier = Modifier.fillMaxSize() , horizontalAlignment = Alignment.CenterHorizontally){
+    RegisterScreenContent(
+        modifier = Modifier,
+        email = registerViewModel.email,
+        mdp = registerViewModel.mdp,
+        onTextFieldEmailChange = {
+            registerViewModel.email = it
+        },
+        onTextFieldMdpChange = {
+            registerViewModel.mdp = it
+        },
+        onClickSignUp = {
+            registerViewModel.signUp(
+                registerViewModel.email ,
+                registerViewModel.mdp ,
+                onGoToHome
+            )
+        },
+        onClickSignIn = {
+            registerViewModel.signIn(
+                registerViewModel.email ,
+                registerViewModel.mdp ,
+                onGoToHome)
+        },
+        onClickSignWithGoogle = {
+            registerViewModel.signInWithGoogle(context, onGoToHome)
+        }
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun RegisterScreenContent(
+    modifier: Modifier = Modifier,
+    email: String = "email",
+    mdp: String = "mdp",
+    onTextFieldEmailChange: (String) -> Unit = {},
+    onTextFieldMdpChange: (String) -> Unit = {},
+    onClickSignUp: () -> Unit = {},
+    onClickSignIn: () -> Unit = {},
+    onClickSignWithGoogle: () -> Unit = {}
+){
+    Column(modifier = modifier.fillMaxSize() , horizontalAlignment = Alignment.CenterHorizontally){
         Spacer(modifier = Modifier.height(50.dp))
         Image(
             painter = painterResource(R.drawable.placeholder),
@@ -46,11 +88,10 @@ fun RegisterScreen(registerViewModel : RegisterViewModel , onGoToHome: () -> Uni
 
         Spacer(modifier = Modifier.height(40.dp))
 
-
         Text("email")
         OutlinedTextField(
-            value = registerViewModel.email,
-            onValueChange = { registerViewModel.email = it },
+            value = email,
+            onValueChange = onTextFieldEmailChange,
             label = { Text("Email") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp)
@@ -60,33 +101,51 @@ fun RegisterScreen(registerViewModel : RegisterViewModel , onGoToHome: () -> Uni
 
         Text("Password")
         OutlinedTextField(
-            value = registerViewModel.mdp,
-            onValueChange = { registerViewModel.mdp = it },
+            value = mdp,
+            onValueChange = onTextFieldMdpChange,
             label = { Text("Password") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp)
         )
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(14.dp))
+
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = { registerViewModel.signUp(registerViewModel.email , registerViewModel.mdp , onGoToHome) }) { Text("Sign Up") }
-            Button(onClick = { registerViewModel.signIn(registerViewModel.email , registerViewModel.mdp , onGoToHome) }) { Text("Sign In") }
-        }
-            Button(onClick = {
-                registerViewModel.signInWithGoogle(context, onGoToHome);
+            CustomAppButton(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(60.dp),
+                onClick = onClickSignUp
+            ) {
+                Text("Sign Up")
             }
-            ) { Text("Log With Google") }
+
+            CustomAppButton(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(60.dp),
+                onClick = onClickSignIn
+            ) {
+                Text("Sign In")
+            }
+        }
+
+        Spacer(Modifier.height(4.dp))
+
+        CustomAppButton(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(60.dp)
+                .padding(horizontal = 16.dp),
+            onClick = onClickSignWithGoogle
+        ) {
+            Text("Log With Google")
+        }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun RegisterScreenContent(
-    modifier: Modifier = Modifier
-){
-
 }
