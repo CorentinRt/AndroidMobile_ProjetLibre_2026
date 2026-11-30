@@ -247,12 +247,11 @@ fun NewShareChooseMusicContent(
                 onClick = {
                     onConfirmChooseMusicClicked()
                 },
-                modifier = Modifier.size(80.dp),
+                modifier = Modifier.height(60.dp).fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary,
                     contentColor = MaterialTheme.colorScheme.onSecondary
-                ),
-                shape = CircleShape
+                )
             ) {
                 Icon(
                     imageVector = Icons.Default.Check,

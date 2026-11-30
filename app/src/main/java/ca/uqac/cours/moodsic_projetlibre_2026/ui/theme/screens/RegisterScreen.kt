@@ -27,6 +27,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.RegisterViewModel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun RegisterScreen(registerViewModel : RegisterViewModel , onGoToHome: () -> Unit){
@@ -80,4 +81,12 @@ fun RegisterScreen(registerViewModel : RegisterViewModel , onGoToHome: () -> Uni
             }
             ) { Text("Log With Google") }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun RegisterScreenContent(
+    modifier: Modifier = Modifier
+){
+
 }

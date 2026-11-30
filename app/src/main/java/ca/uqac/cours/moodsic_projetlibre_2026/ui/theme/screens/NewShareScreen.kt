@@ -54,6 +54,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.datas.mood.MoodLocation
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.utilities.CustomAppButton
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.utilities.getCurrentLocation
 import coil.compose.AsyncImage
+import io.github.jan.supabase.realtime.Column
 import java.io.File
 
 @Composable
@@ -173,8 +174,9 @@ fun NewShareContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceEvenly
     ) {
         PhotoTakenPrevisualisation(
             modifier = Modifier
@@ -182,8 +184,6 @@ fun NewShareContent(
                 .weight(1f),
             photoUri = photoUri
         )
-
-        Spacer(modifier = Modifier.height(24.dp))
 
         if (photoUri != null) {
 
@@ -259,21 +259,20 @@ fun PhotoTakenActionsButtons(
     onRestartPhotoClicked: () -> Unit = {},
     onConfirmPhotoClicked: () -> Unit = {}
 ) {
-    Row(
+    Column(
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceAround,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceEvenly,
     ) {
         CustomAppButton(
             onClick = {
                 onRestartPhotoClicked()
             },
-            modifier = Modifier.size(80.dp),
+            modifier = Modifier.height(60.dp).fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.secondary,
                 contentColor = MaterialTheme.colorScheme.onSecondary
-            ),
-            shape = CircleShape
+            )
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.new_photo),
@@ -285,12 +284,11 @@ fun PhotoTakenActionsButtons(
             onClick = {
                 onConfirmPhotoClicked()
             },
-            modifier = Modifier.size(80.dp),
+            modifier = Modifier.height(60.dp).fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.secondary,
                 contentColor = MaterialTheme.colorScheme.onSecondary
-            ),
-            shape = CircleShape
+            )
         ) {
             Icon(
                 imageVector = Icons.Default.Check,
@@ -317,12 +315,11 @@ fun PhotoNotTakenYetActionsButtons(
                 onClick = {
                     onOpenCameraClicked()
                 },
-                modifier = Modifier.size(80.dp),
+                modifier = Modifier.height(60.dp).fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary,
                     contentColor = MaterialTheme.colorScheme.onSecondary
-                ),
-                shape = CircleShape,
+                )
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.new_photo),

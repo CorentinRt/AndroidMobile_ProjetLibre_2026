@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -46,6 +47,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.deezer.DeezerTrack
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.utilities.CustomAppButton
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.NewShareMusicPlayerViewModel
 import coil.compose.AsyncImage
+import org.maplibre.compose.expressions.dsl.all
 
 @Composable
 fun NewShareConfirmScreen(
@@ -175,12 +177,11 @@ fun NewShareConfirmContent(
                     }
                 },
                 modifier = Modifier
-                    .size(80.dp),
+                    .height(60.dp).fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary,
                     contentColor = MaterialTheme.colorScheme.onSecondary
-                ),
-                shape = CircleShape
+                )
             ) {
                 Icon(
                     imageVector = Icons.Default.Check,
@@ -284,17 +285,25 @@ fun TrackPrevisualisation(
 
             Spacer(Modifier.weight(0.3f))
 
-            CustomAppButton(
-                onClick = onTogglePlayTrack
+            Box(
+                modifier = Modifier
+                    .size(60.dp)
             ){
-                Icon(
-                    painter =
-                        if (isPlaying)
-                            painterResource(R.drawable.pause)
-                        else
-                            painterResource(R.drawable.play),
-                    contentDescription = "Play Track"
-                )
+                CustomAppButton(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(12.dp),
+                    onClick = onTogglePlayTrack,
+                    shape = CircleShape
+                ){
+                    Icon(
+                        painter =
+                            if (isPlaying)
+                                painterResource(R.drawable.pause)
+                            else
+                                painterResource(R.drawable.play),
+                        contentDescription = "Play Track"
+                    )
+                }
             }
 
             Spacer(Modifier.weight(0.5f))
