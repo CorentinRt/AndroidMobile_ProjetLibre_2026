@@ -2,6 +2,7 @@ package ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.screens
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -82,12 +83,18 @@ fun SeeMoodContent(
                 userName = userName
             )
 
-            PhotoTakenPrevisualisation(
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                photoUri = photoUri
-            )
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ){
+                PhotoTakenPrevisualisation(
+                    modifier = Modifier
+                        .fillMaxHeight(),
+                    photoUri = photoUri
+                )
+            }
 
             TrackPrevisualisation(
                 modifier = Modifier

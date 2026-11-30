@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -206,27 +207,40 @@ fun NewShareChooseMusicContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 8.dp)
+                    .padding(vertical = 4.dp)
                     .weight(1f)
             ) {
-                PhotoTakenPrevisualisation(
+                Box(
                     modifier = Modifier
                         .fillMaxHeight()
-                        .padding(vertical = 8.dp, horizontal = 2.dp)
+                        .padding(horizontal = 2.dp)
                         .weight(1f),
-                    photoUri = photoUri
-                )
+                    contentAlignment = Alignment.Center
+                ){
+                    PhotoTakenPrevisualisation(
+                        modifier = Modifier
+                            .fillMaxHeight(),
+                        photoUri = photoUri
+                    )
+                }
 
-                PreviewMoodOnMap(
+                Box(
                     modifier = Modifier
                         .fillMaxHeight()
-                        .padding(vertical = 8.dp, horizontal = 2.dp)
+                        .padding(horizontal = 2.dp)
                         .weight(1f),
-                    moodLocation = moodLocation,
-                    cameraState = cameraState,
-                    hasPermission = hasPermission,
-                    onMapLoadFinished = onMapLoadFinished
-                )
+                    contentAlignment = Alignment.Center
+                ) {
+                    PreviewMoodOnMap(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .aspectRatio(0.8f),
+                        moodLocation = moodLocation,
+                        cameraState = cameraState,
+                        hasPermission = hasPermission,
+                        onMapLoadFinished = onMapLoadFinished
+                    )
+                }
             }
 
             CustomAppButton(

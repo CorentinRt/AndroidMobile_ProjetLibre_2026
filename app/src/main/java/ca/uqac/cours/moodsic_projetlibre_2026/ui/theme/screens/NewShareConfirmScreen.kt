@@ -128,22 +128,28 @@ fun NewShareConfirmContent(
     {
         Column(
             modifier = modifier
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxSize()
+                .padding(horizontal  = 16.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ){
-            PhotoTakenPrevisualisation(
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .weight(1f),
-                photoUri = photoUri
-            )
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ){
+                PhotoTakenPrevisualisation(
+                    modifier = Modifier
+                        .fillMaxHeight(),
+                    photoUri = photoUri
+                )
+            }
 
             TrackPrevisualisation(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(120.dp)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .height(100.dp),
                 track = selectedTrack,
                 isPlaying = isPlaying,
                 onTogglePlayTrack = onTogglePlayTrack
@@ -181,8 +187,6 @@ fun NewShareConfirmContent(
                     contentDescription = "Confirm Share Button"
                 )
             }
-
-            Spacer(Modifier.height(8.dp))
         }
     }
 
