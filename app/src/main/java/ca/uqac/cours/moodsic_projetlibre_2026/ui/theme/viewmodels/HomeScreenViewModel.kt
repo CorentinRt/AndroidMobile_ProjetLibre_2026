@@ -30,6 +30,10 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     var userPosition by  mutableStateOf<Position?>(null)
 
+    var southCorner by mutableStateOf(0.0)
+    var westCorner by mutableStateOf(0.0)
+    var northCorner by mutableStateOf(0.0)
+    var eastCorner by mutableStateOf(0.0)
 
 
     @SuppressLint("MissingPermission")
@@ -50,4 +54,7 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
         userPosition?.let { cameraState.animateTo(CameraPosition(target = it, zoom = 16.0)) }
     }
 
+
+
+    //suspend :fun GetAllMusicOnM
 }

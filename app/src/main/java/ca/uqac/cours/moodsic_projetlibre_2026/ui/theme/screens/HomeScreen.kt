@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -16,7 +17,9 @@ import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.components.ScaffoldApp
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.HomeScreenViewModel
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.debounce
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.rememberCameraState
 import org.maplibre.compose.location.LocationPuck
@@ -64,6 +67,8 @@ fun MapScreen(vm: HomeScreenViewModel) {
         vm.hasPermission = result.values.any { it }
     }
 
+
+
     LaunchedEffect(Unit) {
         if (!vm.hasPermission) {
             Log.d("LOC", "lancement de la demande")
@@ -71,7 +76,22 @@ fun MapScreen(vm: HomeScreenViewModel) {
                 Manifest.permission.ACCESS_FINE_LOCATION,
                 Manifest.permission.ACCESS_COARSE_LOCATION
             ))
+
         }
+    }
+
+
+
+    LaunchedEffect(cameraState) { snapshotFlow { cameraState.position }
+        .debounce(500).collect {
+                val bounds = cameraState.projection?.queryVisibleBoundingBox()
+                if (bounds != null) {
+                    vm.southCorner = bounds.southwest.latitude
+                    vm.westCorner = bounds.southwest.longitude
+                    vm.northCorner = bounds.northeast.latitude
+                    vm.eastCorner = bounds.northeast.longitude
+                }
+            }
     }
 
     LaunchedEffect(vm.hasPermission) { vm.GetPosition(); }
@@ -85,11 +105,14 @@ fun MapScreen(vm: HomeScreenViewModel) {
         if (vm.hasPermission) {
             val locationProvider = rememberDefaultLocationProvider()
             val locationState = rememberUserLocationState(locationProvider)
+            /*
             LocationPuck(
                 idPrefix = "user-location",
                 locationState = locationState,
                 cameraState = cameraState
             )
+
+             */
         }
     }
 }
