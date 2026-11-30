@@ -159,7 +159,8 @@ fun MoodSicApp(
                             newShareGlobalViewModel.defineCurrentSelectedTrack(it)
                             navController.navigate(newShareConfirmRoute)
                         },
-                        newShareMusicPlayerViewModel = newShareMusicPlayerViewModel
+                        newShareMusicPlayerViewModel = newShareMusicPlayerViewModel,
+                        newShareGlobalViewModel = newShareGlobalViewModel
                     )
                 }
 

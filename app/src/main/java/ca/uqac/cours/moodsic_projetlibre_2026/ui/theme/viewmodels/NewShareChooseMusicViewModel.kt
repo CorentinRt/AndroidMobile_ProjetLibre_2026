@@ -1,8 +1,13 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ca.uqac.cours.moodsic_projetlibre_2026.R
@@ -12,9 +17,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
+import org.maplibre.compose.camera.CameraPosition
+import org.maplibre.compose.camera.CameraState
+import org.maplibre.spatialk.geojson.Position
 import kotlin.coroutines.cancellation.CancellationException
 
-class NewShareChooseMusicViewModel: ViewModel() {
+class NewShareChooseMusicViewModel(context: Context): ViewModel() {
 
     var searchText by mutableStateOf("")
         private set
@@ -74,5 +82,22 @@ class NewShareChooseMusicViewModel: ViewModel() {
                     }
                 }
         }
+    }
+
+    suspend fun centerCameraToPosition(cameraState : CameraState, position: Position){
+        cameraState.animateTo(CameraPosition(target = position, zoom = 16.0))
+    }
+
+    var hasPermission by mutableStateOf(
+        ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    )
+
+    var mapLoaded by mutableStateOf(false)
+        private set
+
+    fun defineMapLoaded(inMapLoaded: Boolean){
+        mapLoaded = inMapLoaded
     }
 }
