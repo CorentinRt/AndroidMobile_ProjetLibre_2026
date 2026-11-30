@@ -16,10 +16,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.repositories.MoodRepository
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
+import kotlinx.coroutines.launch
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraState
+import org.maplibre.spatialk.geojson.Feature
+import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.geojson.Position
 
 class HomeScreenViewModel(application: Application) : AndroidViewModel(application) {
@@ -30,10 +36,16 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     var userPosition by  mutableStateOf<Position?>(null)
 
-    var southCorner by mutableStateOf(0.0)
-    var westCorner by mutableStateOf(0.0)
-    var northCorner by mutableStateOf(0.0)
-    var eastCorner by mutableStateOf(0.0)
+    var south by mutableStateOf(0.0)
+    var west by mutableStateOf(0.0)
+    var north by mutableStateOf(0.0)
+    var east by mutableStateOf(0.0)
+
+    val moodRepo: MoodRepository = MoodRepository(context)
+
+
+    //points d'interet
+    var musicsAround by mutableStateOf<List<MoodRepository.MusicPoint>>(emptyList())
 
 
     @SuppressLint("MissingPermission")
@@ -56,5 +68,24 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
 
 
-    //suspend :fun GetAllMusicOnM
+    fun GetAllMusicOnScreen(){
+        val hauteur = north - south
+        val largeur = east - west
+        val marge = 0.5
+
+        val southMarged = (south - hauteur * marge).coerceAtLeast(-90.0)
+        val northMarged = (north + hauteur * marge).coerceAtMost(90.0)
+        val westMarged = west - largeur * marge
+        val eastMarged = east + largeur * marge
+
+        viewModelScope.launch {
+            try {
+                musicsAround = moodRepo.GetMusicIn(southMarged, northMarged, westMarged, eastMarged)
+                Log.e("MUSIC", "reçu ${musicsAround.size} musiques")
+            } catch (e: Exception) {
+                Log.e("MUSIC", "échec du chargement", e)
+            }
+        }
+
+    }
 }

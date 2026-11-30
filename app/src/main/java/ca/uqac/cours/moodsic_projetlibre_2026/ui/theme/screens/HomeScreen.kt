@@ -11,8 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.components.ScaffoldApp
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.HomeScreenViewModel
 import com.google.android.gms.location.LocationServices
@@ -22,11 +24,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.rememberCameraState
+import org.maplibre.compose.expressions.dsl.const
+import org.maplibre.compose.layers.CircleLayer
 import org.maplibre.compose.location.LocationPuck
 import org.maplibre.compose.location.rememberDefaultLocationProvider
 import org.maplibre.compose.location.rememberUserLocationState
 import org.maplibre.compose.map.MaplibreMap
+import org.maplibre.compose.sources.GeoJsonData
+import org.maplibre.compose.sources.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
+import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.Position
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -72,11 +79,7 @@ fun MapScreen(vm: HomeScreenViewModel) {
     LaunchedEffect(Unit) {
         if (!vm.hasPermission) {
             Log.d("LOC", "lancement de la demande")
-            launcher.launch(arrayOf(
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION
-            ))
-
+            launcher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
         }
     }
 
@@ -86,10 +89,11 @@ fun MapScreen(vm: HomeScreenViewModel) {
         .debounce(500).collect {
                 val bounds = cameraState.projection?.queryVisibleBoundingBox()
                 if (bounds != null) {
-                    vm.southCorner = bounds.southwest.latitude
-                    vm.westCorner = bounds.southwest.longitude
-                    vm.northCorner = bounds.northeast.latitude
-                    vm.eastCorner = bounds.northeast.longitude
+                    vm.south = bounds.southwest.latitude
+                    vm.north = bounds.northeast.latitude
+                    vm.west = bounds.southwest.longitude
+                    vm.east = bounds.northeast.longitude
+                    vm.GetAllMusicOnScreen()
                 }
             }
     }
@@ -111,8 +115,22 @@ fun MapScreen(vm: HomeScreenViewModel) {
                 locationState = locationState,
                 cameraState = cameraState
             )
-
              */
+
+
+            //Fuck les versions de librairie, ca fait un truc etrange, dcp faut faire passer en JSON direct, sinon fatal crash
+            val geoJson = buildString {
+                append("""{"type":"FeatureCollection","features":[""")
+                append(vm.musicsAround.joinToString(",") { m ->
+                    """{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[${m.longitude},${m.latitude}]}}"""
+                })
+                append("]}")
+            }
+
+            val source = rememberGeoJsonSource(
+                data = GeoJsonData.JsonString(geoJson)
+            )
+            CircleLayer(id = "musics-layer", source = source, radius = const(8.dp), color = const(Color.Red))
         }
     }
 }

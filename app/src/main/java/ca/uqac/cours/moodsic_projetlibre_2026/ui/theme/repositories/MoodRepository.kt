@@ -2,6 +2,7 @@ package ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.repositories
 
 import android.content.Context
 import android.net.Uri
+import io.github.jan.supabase.postgrest.query.Columns
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.datas.mood.MoodDto
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.datas.mood.MoodLocation
@@ -10,6 +11,7 @@ import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
 import java.util.UUID
 
 class MoodRepository(
@@ -48,4 +50,26 @@ class MoodRepository(
             .insert(mood)
     }
 
+
+
+    @Serializable
+    data class MusicPoint(
+        val id: String,          // adapte le type à ta table (Int, Long, String...)
+        val latitude: Double,
+        val longitude: Double
+    )
+
+    suspend fun GetMusicIn(south: Double, north: Double, west: Double, east: Double): List<MusicPoint> {
+        return SupabaseClientProvider.client.from("moods")
+            .select(columns = Columns.list("id", "latitude", "longitude")) {
+                filter {
+                    gte("latitude", south)
+                    lte("latitude", north)
+                    gte("longitude", west)
+                    lte("longitude", east)
+                }
+                limit(50)
+            }
+            .decodeList<MusicPoint>()
+    }
 }
