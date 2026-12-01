@@ -1,4 +1,4 @@
-package ca.uqac.cours.moodsic_projetlibre_2026.datas.mood
+package ca.uqac.cours.moodsic_projetlibre_2026.data.mood
 
 import kotlinx.serialization.Serializable
 

@@ -14,7 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import ca.uqac.cours.moodsic_projetlibre_2026.datas.mood.MoodDto
+import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodDto
 import ca.uqac.cours.moodsic_projetlibre_2026.repositories.MoodRepository
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority

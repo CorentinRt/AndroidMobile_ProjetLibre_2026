@@ -5,7 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import ca.uqac.cours.moodsic_projetlibre_2026.datas.mood.MoodLocation
+import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodLocation
 import ca.uqac.cours.moodsic_projetlibre_2026.deezer.DeezerTrack
 
 class NewShareGlobalViewModel: ViewModel() {

@@ -41,7 +41,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import ca.uqac.cours.moodsic_projetlibre_2026.R
 import ca.uqac.cours.moodsic_projetlibre_2026.components.ScaffoldApp
-import ca.uqac.cours.moodsic_projetlibre_2026.datas.mood.MoodLocation
+import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodLocation
 import ca.uqac.cours.moodsic_projetlibre_2026.deezer.DeezerTrack
 import ca.uqac.cours.moodsic_projetlibre_2026.utilities.CustomAppButton
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.NewShareChooseMusicViewModel

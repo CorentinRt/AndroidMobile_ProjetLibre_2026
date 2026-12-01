@@ -43,7 +43,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.R
 import ca.uqac.cours.moodsic_projetlibre_2026.components.ScaffoldApp
-import ca.uqac.cours.moodsic_projetlibre_2026.datas.mood.MoodLocation
+import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodLocation
 import ca.uqac.cours.moodsic_projetlibre_2026.utilities.CustomAppButton
 import ca.uqac.cours.moodsic_projetlibre_2026.utilities.getCurrentLocation
 import coil.compose.AsyncImage

@@ -5,7 +5,7 @@ import android.net.Uri
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import ca.uqac.cours.moodsic_projetlibre_2026.datas.mood.MoodLocation
+import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodLocation
 import ca.uqac.cours.moodsic_projetlibre_2026.deezer.DeezerTrack
 import ca.uqac.cours.moodsic_projetlibre_2026.repositories.MoodRepository
 import kotlinx.coroutines.launch

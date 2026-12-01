@@ -4,8 +4,8 @@ import android.content.Context
 import android.net.Uri
 import io.github.jan.supabase.postgrest.query.Columns
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
-import ca.uqac.cours.moodsic_projetlibre_2026.datas.mood.MoodDto
-import ca.uqac.cours.moodsic_projetlibre_2026.datas.mood.MoodLocation
+import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodDto
+import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodLocation
 import ca.uqac.cours.moodsic_projetlibre_2026.deezer.DeezerTrack
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.storage.storage
