@@ -189,7 +189,6 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                         if (vm.musicShown?.photo_url != null){
                             val url = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
                                 vm.musicShown!!.photo_url)
-                            Log.e("IMG", "url = $url")
 
                             AsyncImage(
                                 model = url,
