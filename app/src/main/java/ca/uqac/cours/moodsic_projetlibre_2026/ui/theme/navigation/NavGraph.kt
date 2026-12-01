@@ -101,7 +101,7 @@ fun MoodSicApp(
             composable(homeRoute){
                 val homeScreenViewModel: HomeScreenViewModel = viewModel()
 
-                HomeScreen(modifier, homeScreenViewModel)
+                HomeScreen(modifier, homeScreenViewModel , onGoToSeeMoodClicked = { navController.navigate(seeMoodRoute)                } )
             }
 
             navigation(

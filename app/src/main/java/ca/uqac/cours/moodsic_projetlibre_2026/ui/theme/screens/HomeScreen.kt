@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -50,8 +51,8 @@ import org.maplibre.compose.style.BaseStyle
 import org.maplibre.spatialk.geojson.Position
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, vm: HomeScreenViewModel) {
-    HomeScreenContent(modifier = modifier, vm)
+fun HomeScreen(modifier: Modifier = Modifier, vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
+    HomeScreenContent(modifier = modifier, vm , onGoToSeeMoodClicked )
 }
 
 /*
@@ -65,12 +66,12 @@ fun HomeScreenPreview(){
 */
 
 @Composable
-fun HomeScreenContent(modifier: Modifier = Modifier, vm: HomeScreenViewModel) {
-    MapScreen(vm)
+fun HomeScreenContent(modifier: Modifier = Modifier, vm: HomeScreenViewModel,onGoToSeeMoodClicked :() -> Unit ) {
+    MapScreen(vm, onGoToSeeMoodClicked  )
 }
 
 @Composable
-fun MapScreen(vm: HomeScreenViewModel) {
+fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
     val cameraState = rememberCameraState(
         firstPosition = CameraPosition(
             target = Position(
@@ -207,17 +208,27 @@ fun MapScreen(vm: HomeScreenViewModel) {
                             )
                         }
 
-                        Column(modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )                        ) {
+                        Column(modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )){
                             Text("Titre")
                             Text("Artiste")
                         }
-                        Column(modifier = Modifier.weight(50f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )                        ) {
-                            Button(onClick = { vm.playMusic() }) {
-                                Icon(
-                                    imageVector = Icons.Filled.PlayArrow,
-                                    contentDescription = "Lire l'aperçu"
-                                )
+                        Column(modifier = Modifier.weight(50f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )) {
+                            Row()
+                            {
+                                Button(onClick = { vm.playMusic() }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.PlayArrow,
+                                        contentDescription = "Lire l'aperçu"
+                                    )
+                                }
+                                Button(onClick = onGoToSeeMoodClicked){
+                                    Icon(
+                                        imageVector = Icons.Filled.Add,
+                                        contentDescription = "ouvrir Mood"
+                                    )
+                                }
                             }
+
 
                             Text("Titre")
                             Text("Artiste")
