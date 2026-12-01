@@ -4,12 +4,19 @@ import android.Manifest
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -79,14 +86,20 @@ fun MapScreen(vm: HomeScreenViewModel) {
     LaunchedEffect(Unit) {
         if (!vm.hasPermission) {
             Log.d("LOC", "lancement de la demande")
-            launcher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+            launcher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
         }
     }
 
 
 
-    LaunchedEffect(cameraState) { snapshotFlow { cameraState.position }
-        .debounce(500).collect {
+    LaunchedEffect(cameraState) {
+        snapshotFlow { cameraState.position }
+            .debounce(500).collect {
                 val bounds = cameraState.projection?.queryVisibleBoundingBox()
                 if (bounds != null) {
                     vm.south = bounds.southwest.latitude
@@ -101,15 +114,18 @@ fun MapScreen(vm: HomeScreenViewModel) {
     LaunchedEffect(vm.hasPermission) { vm.GetPosition(); }
     LaunchedEffect(vm.userPosition) { vm.CenterCamera(cameraState) }
 
-    MaplibreMap(
-        modifier = Modifier.fillMaxSize(),
-        baseStyle = BaseStyle.Uri("https://tiles.openfreemap.org/styles/liberty"),
-        cameraState = cameraState
-    ) {
-        if (vm.hasPermission) {
-            val locationProvider = rememberDefaultLocationProvider()
-            val locationState = rememberUserLocationState(locationProvider)
-            /*
+    Box(modifier = Modifier.fillMaxSize()) {
+
+
+        MaplibreMap(
+            modifier = Modifier.fillMaxSize(),
+            baseStyle = BaseStyle.Uri("https://tiles.openfreemap.org/styles/liberty"),
+            cameraState = cameraState,
+        ) {
+            if (vm.hasPermission) {
+                val locationProvider = rememberDefaultLocationProvider()
+                val locationState = rememberUserLocationState(locationProvider)
+                /*
             LocationPuck(
                 idPrefix = "user-location",
                 locationState = locationState,
@@ -118,19 +134,47 @@ fun MapScreen(vm: HomeScreenViewModel) {
              */
 
 
-            //Fuck les versions de librairie, ca fait un truc etrange, dcp faut faire passer en JSON direct, sinon fatal crash
-            val geoJson = buildString {
-                append("""{"type":"FeatureCollection","features":[""")
-                append(vm.musicsAround.joinToString(",") { m ->
-                    """{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[${m.longitude},${m.latitude}]}}"""
-                })
-                append("]}")
+                //Fuck les versions de librairie, ca fait un truc etrange, dcp faut faire passer en JSON direct, sinon fatal crash
+                val geoJson = buildString {
+                    append("""{"type":"FeatureCollection","features":[""")
+                    append(vm.musicsAround.joinToString(",") { m ->
+                        """{"type":"Feature","properties":{"id":"${m.id}"},"geometry":{"type":"Point","coordinates":[${m.longitude},${m.latitude}]}}"""                    })
+                    append("]}")
+                }
+
+                val source = rememberGeoJsonSource(
+                    data = GeoJsonData.JsonString(geoJson)
+                )
+                //Cercle invisible pr cliquer + gros que le bouton
+                CircleLayer(
+                    id = "musics-hitbox-layer",
+                    source = source,
+                    radius = const(24.dp),
+                    color = const(Color.Transparent),
+                    onClick = { features ->
+                        vm.onMusicCliked(features.firstOrNull())
+                    }
+                )
+
+                CircleLayer(
+                    id = "musics-layer",
+                    source = source,
+                    radius = const(8.dp),
+                    color = const(Color.Red)
+                )
             }
 
-            val source = rememberGeoJsonSource(
-                data = GeoJsonData.JsonString(geoJson)
-            )
-            CircleLayer(id = "musics-layer", source = source, radius = const(8.dp), color = const(Color.Red))
+        }
+
+        if (vm.isShowingAMusic)
+        Box(
+            modifier = Modifier.align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(120.dp)
+                .background(Color.White, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                .padding(16.dp)
+        ) {
+            Text(vm.musicShown?.track_title ?: "pas de music")
         }
     }
 }

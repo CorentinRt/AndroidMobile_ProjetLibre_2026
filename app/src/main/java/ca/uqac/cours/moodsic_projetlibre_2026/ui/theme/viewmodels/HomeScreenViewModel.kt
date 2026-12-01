@@ -13,17 +13,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.DpOffset
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.datas.mood.MoodDto
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.repositories.MoodRepository
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraState
+import org.maplibre.compose.util.ClickResult
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.geojson.Position
@@ -45,8 +50,12 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
 
     //points d'interet
-    var musicsAround by mutableStateOf<List<MoodRepository.MusicPoint>>(emptyList())
+    var musicsAround by mutableStateOf<List<MoodDto>>(emptyList())
 
+    //Affichage Music seleted
+
+    var isShowingAMusic :Boolean by mutableStateOf(true)
+    var musicShown by mutableStateOf<MoodDto?>(null)
 
     @SuppressLint("MissingPermission")
     suspend fun GetPosition(){
@@ -87,5 +96,17 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
             }
         }
 
+    }
+
+
+    fun onMusicCliked(feature: Feature<*, JsonObject?>?): ClickResult {
+        val id = feature?.properties?.get("id")?.jsonPrimitive?.content
+        val music = musicsAround.firstOrNull { it.id == id }
+
+        if (music != null) {
+            musicShown = music
+            isShowingAMusic = true
+        }
+        return ClickResult.Consume
     }
 }

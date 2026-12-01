@@ -35,6 +35,7 @@ class MoodRepository(
             .upload(fileName, bytes)
 
         val mood = MoodDto(
+            id = null,
             photo_url = fileName,
             track_id = track.id,
             track_title = track.title,
@@ -52,16 +53,9 @@ class MoodRepository(
 
 
 
-    @Serializable
-    data class MusicPoint(
-        val id: String,          // adapte le type à ta table (Int, Long, String...)
-        val latitude: Double,
-        val longitude: Double
-    )
-
-    suspend fun GetMusicIn(south: Double, north: Double, west: Double, east: Double): List<MusicPoint> {
+    suspend fun GetMusicIn(south: Double, north: Double, west: Double, east: Double): List<MoodDto> {
         return SupabaseClientProvider.client.from("moods")
-            .select(columns = Columns.list("id", "latitude", "longitude")) {
+            .select(columns = Columns.list("id", "user_id", "photo_url", "track_id", "track_title", "artist_name", "album_cover_url", "preview_url" , "latitude", "longitude", )) {
                 filter {
                     gte("latitude", south)
                     lte("latitude", north)
@@ -70,6 +64,6 @@ class MoodRepository(
                 }
                 limit(50)
             }
-            .decodeList<MusicPoint>()
+            .decodeList<MoodDto>()
     }
 }
