@@ -1,6 +1,7 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.screens
 
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -158,6 +159,7 @@ fun NewShareConfirmContent(
             )
 
             if (errorMessage != null){
+                Log.e("MUSIC", errorMessage);
                 Text(
                     modifier = Modifier
                         .padding(vertical = 4.dp),
