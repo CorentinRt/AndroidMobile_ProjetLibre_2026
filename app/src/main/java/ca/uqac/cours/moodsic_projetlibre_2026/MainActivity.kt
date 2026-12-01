@@ -18,8 +18,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.Moodsic_ProjetLibre_2026Theme
-import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.navigation.MoodSicApp
-import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.SettingsViewModel
+import ca.uqac.cours.moodsic_projetlibre_2026.navigation.MoodSicApp
+import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.SettingsViewModel
 import io.github.jan.supabase.auth.handleDeeplinks
 
 class MainActivity : ComponentActivity() {
