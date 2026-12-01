@@ -17,7 +17,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
+import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.components.ScaffoldApp
+import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.deezer.DeezerTrack
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.screens.HomeScreen
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.screens.NewShareChooseMusicScreen
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.screens.NewShareConfirmScreen
@@ -32,6 +34,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.NewShareGlobal
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.NewShareMusicPlayerViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.RegisterViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.UploadMoodViewModel
+import io.github.jan.supabase.storage.storage
 
 @Preview(showBackground = true)
 @Composable
@@ -58,6 +61,8 @@ fun MoodSicApp(
     val seeMoodRoute = "seeMood"
 
     val newShareGlobalViewModel: NewShareGlobalViewModel = viewModel()
+
+    val homeScreenViewModel: HomeScreenViewModel = viewModel()
 
     ScaffoldApp(
         modifier = modifier,
@@ -99,9 +104,13 @@ fun MoodSicApp(
             startDestination = startingPage
         ){
             composable(homeRoute){
-                val homeScreenViewModel: HomeScreenViewModel = viewModel()
-
-                HomeScreen(modifier, homeScreenViewModel , onGoToSeeMoodClicked = { navController.navigate(seeMoodRoute)                } )
+                HomeScreen(
+                    modifier,
+                    homeScreenViewModel,
+                    onGoToSeeMoodClicked = {
+                        navController.navigate(seeMoodRoute)
+                    }
+                )
             }
 
             navigation(
@@ -238,7 +247,33 @@ fun MoodSicApp(
             }
 
             composable(seeMoodRoute){
-                SeeMoodScreen()
+                var url = ""
+
+                if (homeScreenViewModel.musicShown?.photo_url != null) {
+                    url = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
+                        homeScreenViewModel.musicShown!!.photo_url
+                    )
+                }
+
+                var title = "None Title"
+                var artistName = "None Name"
+                var albumCover = ""
+
+                if (homeScreenViewModel.musicShown != null){
+                    title = homeScreenViewModel.musicShown!!.track_title
+                    artistName = homeScreenViewModel.musicShown!!.artist_name
+
+                    if (homeScreenViewModel.musicShown!!.album_cover_url != null){
+                        albumCover = homeScreenViewModel.musicShown!!.album_cover_url.toString()
+                    }
+                }
+
+                SeeMoodScreen(
+                    photoString = url,
+                    title = title,
+                    artistName = artistName,
+                    albumCover = albumCover
+                )
             }
             composable(registerRoute){
                 SeeMoodScreen()
