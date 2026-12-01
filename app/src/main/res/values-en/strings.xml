@@ -27,4 +27,18 @@
     <string name="user_infos_screen_stats_account_creation">Member since</string>
     <string name="user_infos_screen_stats_mood_count">Moods created</string>
 
+
+    //Register Screen
+    <string name="password">Password</string>
+    <string name="SignUp">Sign Up</string>
+    <string name="SignIn">Sign In</string>
+    <string name="LogWithGoogle">Sign In</string>
+
+    //Home Screen
+    <string name="track_title">Title</string>
+    <string name="artist">Artist</string>
+    <string name="album_cover">Album cover</string>
+    <string name="NoMusic">Indisponible Music</string>
+
+
 </resources>

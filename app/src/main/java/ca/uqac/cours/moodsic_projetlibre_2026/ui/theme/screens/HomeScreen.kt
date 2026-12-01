@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.HomeScreenViewModel
@@ -83,7 +84,6 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { result ->
-        Log.d("LOC", "résultat de la demande : $result")
         vm.hasPermission = result.values.any { it }
     }
 
@@ -91,7 +91,6 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
 
     LaunchedEffect(Unit) {
         if (!vm.hasPermission) {
-            Log.d("LOC", "lancement de la demande")
             launcher.launch(
                 arrayOf(
                     Manifest.permission.ACCESS_FINE_LOCATION,
@@ -182,7 +181,7 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
             )
             {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    Text(vm.musicShown?.track_title ?: "pas de music")
+                    Text(vm.musicShown?.track_title ?: stringResource(R.string.NoMusic))
                     Spacer(modifier = Modifier.height(5.dp))
                     Row(modifier = Modifier.fillMaxSize()) {
 
@@ -208,8 +207,8 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                         }
 
                         Column(modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )){
-                            Text("Titre")
-                            Text("Artiste")
+                            Text(stringResource(R.string.track_title))
+                            Text(stringResource(R.string.artist))
                         }
                         Column(modifier = Modifier.weight(50f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )) {
                             Row()
@@ -229,8 +228,8 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                             }
 
 
-                            Text("Titre")
-                            Text("Artiste")
+                            Text(stringResource(R.string.track_title))
+                            Text(stringResource(R.string.artist))
                         }
                     }
                 }

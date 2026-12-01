@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ca.uqac.cours.moodsic_projetlibre_2026.R
@@ -77,7 +78,7 @@ fun RegisterScreenContent(
     Column(modifier = modifier.fillMaxSize() , horizontalAlignment = Alignment.CenterHorizontally){
         Spacer(modifier = Modifier.height(50.dp))
         Image(
-            painter = painterResource(R.drawable.placeholder),
+            painter = painterResource(R.drawable.moodsic_logo),
             contentDescription = "Logo MoodSic",
             modifier = Modifier
                 .size(120.dp)
@@ -98,11 +99,11 @@ fun RegisterScreenContent(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        Text("Password")
+        Text(stringResource(R.string.password))
         OutlinedTextField(
             value = mdp,
             onValueChange = onTextFieldMdpChange,
-            label = { Text("Password") },
+            label = {Text(stringResource(R.string.password)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp)
         )
@@ -122,7 +123,8 @@ fun RegisterScreenContent(
                     .height(60.dp),
                 onClick = onClickSignUp
             ) {
-                Text("Sign Up")
+                Text(stringResource(R.string.SignUp))
+
             }
 
             CustomAppButton(
@@ -131,7 +133,7 @@ fun RegisterScreenContent(
                     .height(60.dp),
                 onClick = onClickSignIn
             ) {
-                Text("Sign In")
+                Text(stringResource(R.string.SignIn))
             }
         }
 
@@ -144,7 +146,8 @@ fun RegisterScreenContent(
                 .padding(horizontal = 64.dp),
             onClick = onClickSignWithGoogle
         ) {
-            Text("Log With Google")
+
+            Text(stringResource(R.string.LogWithGoogle))
             Icon(imageVector = Icons.Filled.Add , contentDescription = "ouvrir Mood")
         }
     }
