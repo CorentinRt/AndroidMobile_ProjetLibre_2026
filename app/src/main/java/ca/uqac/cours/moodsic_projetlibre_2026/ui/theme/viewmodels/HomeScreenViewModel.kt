@@ -25,15 +25,19 @@ import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.datas.mood.MoodDto
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.repositories.MoodRepository
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.json.JSONObject
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraState
 import org.maplibre.compose.util.ClickResult
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.geojson.Position
+import java.net.URL
 
 class HomeScreenViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -114,29 +118,45 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
         return ClickResult.Consume
     }
 
-    fun playMusic() {
-        val url = musicShown?.preview_url ?: return
-        Log.e("MUSIC", "lecture de : $url")
+    //== A partir de là, j'ai vbe code ça, il est 3h
+    //Le prob c'est que les liens preview periment après 24h, donc faut reformer une url
+    //à partir de celle qu'on avait et clairement aps les connaissances pour faire ça là
+    //Je reviens clean ça ensuite mais là, je dois dormir et au moins ça marche pour les test de demain ^^'
 
-        musicPlayer?.release()          // arrête et libère l'ancienne musique
-        musicPlayer = MediaPlayer().apply {
-            setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .build()
-            )
-            setOnPreparedListener {
-                Log.e("MUSIC", "prêt, démarrage")
-                it.start()
-            }
-            setOnErrorListener { _, what, extra ->
-                Log.e("MUSIC", "erreur MediaPlayer what=$what extra=$extra")
-                true
-            }
-            setDataSource(url)
-            prepareAsync()
+    private suspend fun fetchFreshPreview(trackId: Long): String? = withContext(Dispatchers.IO) {
+        try {
+            val json = URL("https://api.deezer.com/track/$trackId").readText()
+            JSONObject(json).optString("preview").takeIf { it.isNotBlank() }
+        } catch (e: Exception) {
+            Log.e("MUSIC", "échec Deezer : $e")
+            null
         }
     }
+
+    fun playMusic() {
+        val trackId = musicShown?.track_id ?: return
+        viewModelScope.launch {
+            val url = fetchFreshPreview(trackId) ?: return@launch
+            Log.e("MUSIC", "lecture de : $url")
+
+            musicPlayer?.release()
+            musicPlayer = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .build()
+                )
+                setOnPreparedListener { it.start() }
+                setOnErrorListener { _, what, extra ->
+                    Log.e("MUSIC", "erreur MediaPlayer what=$what extra=$extra")
+                    true
+                }
+                setDataSource(url)
+                prepareAsync()
+            }
+        }
+    }
+    //=====================
 }
 
