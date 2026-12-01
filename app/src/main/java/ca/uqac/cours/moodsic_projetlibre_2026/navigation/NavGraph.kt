@@ -244,7 +244,23 @@ fun MoodSicApp(
                 SettingsScreen()
             }
 
-            composable(seeMoodRoute){
+            composable(seeMoodRoute){ backStackEntry ->
+
+                val seeMoodEntry = remember(backStackEntry) {
+                    navController.getBackStackEntry(seeMoodRoute)
+                }
+
+                val newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel = viewModel(
+                    viewModelStoreOwner = seeMoodEntry,
+                    factory = viewModelFactory {
+                        initializer {
+                            NewShareMusicPlayerViewModel(
+                                context = context.applicationContext
+                            )
+                        }
+                    }
+                )
+
                 var url = ""
 
                 if (homeScreenViewModel.musicShown?.photo_url != null) {
@@ -270,12 +286,11 @@ fun MoodSicApp(
                     photoString = url,
                     title = title,
                     artistName = artistName,
-                    albumCover = albumCover
+                    albumCover = albumCover,
+                    newShareMusicPlayerViewModel = newShareMusicPlayerViewModel
                 )
             }
-            composable(registerRoute){
-                SeeMoodScreen()
-            }
+
             composable(registerRoute){
                 val registerViewModel: RegisterViewModel = viewModel()
 

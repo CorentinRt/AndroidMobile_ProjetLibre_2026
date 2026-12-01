@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import ca.uqac.cours.moodsic_projetlibre_2026.components.ScaffoldApp
+import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.NewShareMusicPlayerViewModel
 import coil.compose.AsyncImage
 
 @Composable
@@ -37,8 +38,14 @@ fun SeeMoodScreen(
     albumCover: String = "",
     photoString: String? = null,
     userName: String = "UserName",
-    userPhotoString: String? = null
+    userPhotoString: String? = null,
+    newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel
 ) {
+    if (previewUrl != null){
+        newShareMusicPlayerViewModel.loadTrack(previewUrl)
+        newShareMusicPlayerViewModel.play()
+    }
+
     SeeMoodContent(
         modifier = modifier,
         artistName = artistName,
@@ -47,7 +54,17 @@ fun SeeMoodScreen(
         albumCover = albumCover,
         photoString = photoString,
         userName = userName,
-        userPhotoString = userPhotoString
+        userPhotoString = userPhotoString,
+        onTogglePlayTrack = {
+            if (previewUrl != null){
+                if (newShareMusicPlayerViewModel.isPlaying){
+                    newShareMusicPlayerViewModel.pause()
+                }
+                else{
+                    newShareMusicPlayerViewModel.play()
+                }
+            }
+        }
     )
 }
 
@@ -150,6 +167,5 @@ fun UserBanner(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
-
     }
 }
