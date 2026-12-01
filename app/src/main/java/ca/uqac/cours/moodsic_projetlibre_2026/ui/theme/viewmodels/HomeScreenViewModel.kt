@@ -5,6 +5,8 @@ import android.content.Context
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.util.Log
 import androidx.annotation.RequiresPermission
 import androidx.compose.runtime.LaunchedEffect
@@ -56,6 +58,8 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     var isShowingAMusic :Boolean by mutableStateOf(false)
     var musicShown by mutableStateOf<MoodDto?>(null)
+
+    private var musicPlayer: MediaPlayer? = null
 
     @SuppressLint("MissingPermission")
     suspend fun GetPosition(){
@@ -109,4 +113,30 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
         }
         return ClickResult.Consume
     }
+
+    fun playMusic() {
+        val url = musicShown?.preview_url ?: return
+        Log.e("MUSIC", "lecture de : $url")
+
+        musicPlayer?.release()          // arrête et libère l'ancienne musique
+        musicPlayer = MediaPlayer().apply {
+            setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .build()
+            )
+            setOnPreparedListener {
+                Log.e("MUSIC", "prêt, démarrage")
+                it.start()
+            }
+            setOnErrorListener { _, what, extra ->
+                Log.e("MUSIC", "erreur MediaPlayer what=$what extra=$extra")
+                true
+            }
+            setDataSource(url)
+            prepareAsync()
+        }
+    }
 }
+

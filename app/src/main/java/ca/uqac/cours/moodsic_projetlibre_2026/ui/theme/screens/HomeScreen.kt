@@ -18,6 +18,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -207,8 +211,14 @@ fun MapScreen(vm: HomeScreenViewModel) {
                             Text("Titre")
                             Text("Artiste")
                         }
-                        Column(modifier = Modifier.weight(70f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )                        ) {
-                            //Column pour la track deezer
+                        Column(modifier = Modifier.weight(50f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )                        ) {
+                            Button(onClick = { vm.playMusic() }) {
+                                Icon(
+                                    imageVector = Icons.Filled.PlayArrow,
+                                    contentDescription = "Lire l'aperçu"
+                                )
+                            }
+
                             Text("Titre")
                             Text("Artiste")
                         }
