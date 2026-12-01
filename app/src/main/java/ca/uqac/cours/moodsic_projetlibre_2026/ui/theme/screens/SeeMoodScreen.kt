@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.components.ScaffoldApp
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.deezer.DeezerTrack
 import coil.compose.AsyncImage
@@ -31,17 +32,23 @@ import coil.compose.AsyncImage
 @Composable
 fun SeeMoodScreen(
     modifier: Modifier = Modifier,
-    track: DeezerTrack? = null,
-    photoUri: Uri? = null,
+    artistName: String = "None Name",
+    title: String = "None Track",
+    previewUrl: String? = null,
+    albumCover: String = "",
+    photoString: String? = null,
     userName: String = "UserName",
-    userPhotoUri: Uri? = null
+    userPhotoString: String? = null
 ) {
     SeeMoodContent(
         modifier = modifier,
-        track = track,
-        photoUri = photoUri,
+        artistName = artistName,
+        title = title,
+        previewUrl = previewUrl,
+        albumCover = albumCover,
+        photoString = photoString,
         userName = userName,
-        userPhotoUri = userPhotoUri
+        userPhotoString = userPhotoString
     )
 }
 
@@ -61,10 +68,13 @@ fun SeeMoodContent(
     modifier: Modifier = Modifier,
     isPlaying: Boolean = true,
     onTogglePlayTrack: () -> Unit = {},
-    track: DeezerTrack? = null,
-    photoUri: Uri? = null,
+    artistName: String = "None Name",
+    title: String = "None Track",
+    previewUrl: String? = null,
+    albumCover: String = "",
+    photoString: String? = null,
     userName: String = "UserName",
-    userPhotoUri: Uri? = null
+    userPhotoString: String? = null
 ){
     Column(
         modifier = modifier
@@ -79,7 +89,7 @@ fun SeeMoodContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(60.dp),
-                userPhotoUri = userPhotoUri,
+                userPhotoUri = if (userPhotoString != null) userPhotoString.toUri() else null,
                 userName = userName
             )
 
@@ -92,18 +102,20 @@ fun SeeMoodContent(
                 PhotoTakenPrevisualisation(
                     modifier = Modifier
                         .fillMaxHeight(),
-                    photoUri = photoUri
+                    photoUri = if (photoString != null ) photoString.toUri() else null
                 )
             }
 
-            TrackPrevisualisation(
+            SimpleTrackPrevisualisation(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(120.dp)
                     .padding(top = 8.dp),
-                track = track,
                 isPlaying = isPlaying,
-                onTogglePlayTrack = onTogglePlayTrack
+                onTogglePlayTrack = onTogglePlayTrack,
+                title = title,
+                artistName = artistName,
+                albumCover = albumCover
             )
         }
     }

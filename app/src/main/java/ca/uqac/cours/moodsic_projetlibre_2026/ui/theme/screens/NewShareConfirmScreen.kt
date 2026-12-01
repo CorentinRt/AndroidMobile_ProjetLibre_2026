@@ -195,34 +195,24 @@ fun NewShareConfirmContent(
 
 }
 
-@Preview(showBackground = true, widthDp = 400, heightDp = 100)
+@Preview(showBackground = true)
 @Composable
-fun TrackPrevisualisation(
+fun SimpleTrackPrevisualisation(
     modifier: Modifier = Modifier,
-    track: DeezerTrack? = null,
+    title: String = "None Title",
+    artistName: String = "None Name",
+    albumCover: String = "",
     isPlaying: Boolean = true,
     onTogglePlayTrack: () -> Unit = {},
-    onClickTrackPrevisualisation: (DeezerTrack) -> Unit = {}
+    onClickTrackPrevisualisation: () -> Unit = {}
 ){
-    var title = "None Title"
-    var artistName = "None Name"
-    var albumCover = ""
-
-    if (track != null){
-        title = track.title
-        artistName = track.artist.name
-        albumCover = track.album.cover
-    }
     Card(
         modifier = modifier,
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         onClick = {
-            if (track != null){
-                onClickTrackPrevisualisation(track)
-            }
+            onClickTrackPrevisualisation()
         }
     ){
-
         Row(
             modifier = Modifier.fillMaxSize(),
             verticalAlignment = Alignment.CenterVertically,
@@ -311,6 +301,40 @@ fun TrackPrevisualisation(
             Spacer(Modifier.weight(0.5f))
         }
     }
+}
+
+@Preview(showBackground = true, widthDp = 400, heightDp = 100)
+@Composable
+fun TrackPrevisualisation(
+    modifier: Modifier = Modifier,
+    track: DeezerTrack? = null,
+    isPlaying: Boolean = true,
+    onTogglePlayTrack: () -> Unit = {},
+    onClickTrackPrevisualisation: (DeezerTrack) -> Unit = {}
+){
+    var title = "None Title"
+    var artistName = "None Name"
+    var albumCover = ""
+
+    if (track != null){
+        title = track.title
+        artistName = track.artist.name
+        albumCover = track.album.cover
+    }
+
+    SimpleTrackPrevisualisation(
+        modifier = modifier,
+        isPlaying = isPlaying,
+        onTogglePlayTrack = onTogglePlayTrack,
+        onClickTrackPrevisualisation = {
+            if (track != null){
+                onClickTrackPrevisualisation(track)
+            }
+        },
+        title = title,
+        artistName = artistName,
+        albumCover = albumCover
+    )
 }
 
 @Preview(showBackground = true, widthDp = 400, heightDp = 100)
