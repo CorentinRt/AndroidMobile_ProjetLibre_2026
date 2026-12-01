@@ -54,7 +54,7 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     //Affichage Music seleted
 
-    var isShowingAMusic :Boolean by mutableStateOf(true)
+    var isShowingAMusic :Boolean by mutableStateOf(false)
     var musicShown by mutableStateOf<MoodDto?>(null)
 
     @SuppressLint("MissingPermission")

@@ -4,14 +4,20 @@ import android.Manifest
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.MarqueeDefaults.Spacing
+import ca.uqac.cours.moodsic_projetlibre_2026.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,30 +25,25 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.components.ScaffoldApp
+import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.ui.theme.viewmodels.HomeScreenViewModel
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
-import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.delay
+import coil.compose.AsyncImage
+import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.flow.debounce
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.rememberCameraState
 import org.maplibre.compose.expressions.dsl.const
 import org.maplibre.compose.layers.CircleLayer
-import org.maplibre.compose.location.LocationPuck
 import org.maplibre.compose.location.rememberDefaultLocationProvider
 import org.maplibre.compose.location.rememberUserLocationState
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.sources.GeoJsonData
 import org.maplibre.compose.sources.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
-import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.Position
-import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier, vm: HomeScreenViewModel) {
@@ -166,15 +167,54 @@ fun MapScreen(vm: HomeScreenViewModel) {
 
         }
 
-        if (vm.isShowingAMusic)
-        Box(
-            modifier = Modifier.align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(120.dp)
-                .background(Color.White, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
-                .padding(16.dp)
-        ) {
-            Text(vm.musicShown?.track_title ?: "pas de music")
+        if (vm.isShowingAMusic){
+            Box(
+                modifier = Modifier.align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(120.dp)
+                    .background(Color.White, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                    .padding(16.dp)
+            )
+            {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Text(vm.musicShown?.track_title ?: "pas de music")
+                    Spacer(modifier = Modifier.height(5.dp))
+                    Row(modifier = Modifier.fillMaxSize()) {
+
+                        if (vm.musicShown?.photo_url != null){
+                            val url = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
+                                vm.musicShown!!.photo_url)
+                            Log.e("IMG", "url = $url")
+
+                            AsyncImage(
+                                model = url,
+                                contentDescription = null,
+                                modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp, vertical = 3.dp),
+                                contentScale = ContentScale.Crop,
+                                onError = { Log.e("IMG", "erreur Coil : ${it.result.throwable}") },
+                                onSuccess = { Log.e("IMG", "image chargée") }
+                            )
+                        }
+                        else {
+                            Image(
+                                painter = painterResource(R.drawable.placeholder),
+                                contentDescription = null,
+                                modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp)
+                            )
+                        }
+
+                        Column(modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )                        ) {
+                            Text("Titre")
+                            Text("Artiste")
+                        }
+                        Column(modifier = Modifier.weight(70f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )                        ) {
+                            //Column pour la track deezer
+                            Text("Titre")
+                            Text("Artiste")
+                        }
+                    }
+                }
+            }
         }
     }
 }
