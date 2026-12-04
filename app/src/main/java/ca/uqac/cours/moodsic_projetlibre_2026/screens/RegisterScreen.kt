@@ -150,6 +150,7 @@ fun RegisterScreenContent(
                 .padding(horizontal = 86.dp)
                 .clickable { onClickSignWithGoogle() }
         )
+
         /*
         CustomAppButton(
             modifier = Modifier

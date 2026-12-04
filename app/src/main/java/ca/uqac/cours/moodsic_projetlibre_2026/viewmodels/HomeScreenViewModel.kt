@@ -100,6 +100,7 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
 
     fun onMusicCliked(feature: Feature<*, JsonObject?>?): ClickResult {
+        Log.d("CLICK", "hitbox: feature=$feature")
         val id = feature?.properties?.get("id")?.jsonPrimitive?.content
         val music = musicsAround.firstOrNull { it.id == id }
 
@@ -129,7 +130,6 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
         val trackId = musicShown?.track_id ?: return
         viewModelScope.launch {
             val url = fetchFreshPreview(trackId) ?: return@launch
-            Log.e("MUSIC", "lecture de : $url")
 
             musicPlayer?.release()
             musicPlayer = MediaPlayer().apply {

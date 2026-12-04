@@ -48,6 +48,7 @@ import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.sources.GeoJsonData
 import org.maplibre.compose.sources.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
+import org.maplibre.compose.util.ClickResult
 import org.maplibre.spatialk.geojson.Position
 
 @Composable
@@ -125,10 +126,18 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
             modifier = Modifier.fillMaxSize(),
             baseStyle = BaseStyle.Uri("https://tiles.openfreemap.org/styles/liberty"),
             cameraState = cameraState,
+
+            onMapClick = { _, _ ->
+                vm.isShowingAMusic = false
+                ClickResult.Pass
+            }
+
         ) {
             if (vm.hasPermission) {
                 val locationProvider = rememberDefaultLocationProvider()
                 val locationState = rememberUserLocationState(locationProvider)
+
+
                 /*
             LocationPuck(
                 idPrefix = "user-location",
