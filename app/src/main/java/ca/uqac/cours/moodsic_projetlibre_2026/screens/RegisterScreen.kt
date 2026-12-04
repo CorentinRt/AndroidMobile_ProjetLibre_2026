@@ -1,6 +1,7 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -120,7 +122,7 @@ fun RegisterScreenContent(
             CustomAppButton(
                 modifier = Modifier
                     .weight(1f)
-                    .height(60.dp),
+                    .height(50.dp),
                 onClick = onClickSignUp
             ) {
                 Text(stringResource(R.string.SignUp))
@@ -130,15 +132,25 @@ fun RegisterScreenContent(
             CustomAppButton(
                 modifier = Modifier
                     .weight(1f)
-                    .height(60.dp),
+                    .height(50.dp),
                 onClick = onClickSignIn
             ) {
                 Text(stringResource(R.string.SignIn))
             }
         }
 
-        Spacer(Modifier.height(4.dp))
-
+        Spacer(Modifier.height(12.dp))
+        Image(
+            painter = painterResource(R.drawable.google_button),
+            contentDescription = "Se connecter avec Google",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+                .padding(horizontal = 86.dp)
+                .clickable { onClickSignWithGoogle() }
+        )
+        /*
         CustomAppButton(
             modifier = Modifier
                 .fillMaxWidth()
@@ -146,9 +158,8 @@ fun RegisterScreenContent(
                 .padding(horizontal = 64.dp),
             onClick = onClickSignWithGoogle
         ) {
+            }
 
-            Text(stringResource(R.string.LogWithGoogle))
-            Icon(imageVector = Icons.Filled.Add , contentDescription = "ouvrir Mood")
-        }
+         */
     }
 }
