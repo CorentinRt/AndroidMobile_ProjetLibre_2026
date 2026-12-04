@@ -25,6 +25,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,9 +36,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ca.uqac.cours.moodsic_projetlibre_2026.components.SkeletonBox
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.HomeScreenViewModel
 import coil.compose.AsyncImage
+import coil.compose.SubcomposeAsyncImage
 import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.flow.debounce
 import org.maplibre.compose.camera.CameraPosition
@@ -197,13 +202,15 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                             val url = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
                                 vm.musicShown!!.photo_url)
 
-                            AsyncImage(
+                            SubcomposeAsyncImage(
                                 model = url,
                                 contentDescription = null,
                                 modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp, vertical = 3.dp),
                                 contentScale = ContentScale.Crop,
+                                loading = { SkeletonBox(modifier = Modifier.fillMaxSize()) },
+                                error = { Image(painter = painterResource(R.drawable.placeholder), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) },
                                 onError = { Log.e("IMG", "erreur Coil : ${it.result.throwable}") },
-                                onSuccess = { Log.e("IMG", "image chargée") }
+                                onSuccess = { Log.d("IMG", "image chargée") }
                             )
                         }
                         else {

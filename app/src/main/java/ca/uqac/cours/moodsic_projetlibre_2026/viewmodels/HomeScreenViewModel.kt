@@ -55,6 +55,8 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
     var isShowingAMusic :Boolean by mutableStateOf(false)
     var musicShown by mutableStateOf<MoodDto?>(null)
 
+
+
     private var musicPlayer: MediaPlayer? = null
 
     @SuppressLint("MissingPermission")
@@ -149,6 +151,8 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
             }
         }
     }
-    //=====================
+
+
+
 }
 
