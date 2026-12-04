@@ -131,7 +131,7 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
     }
 
     LaunchedEffect(vm.hasPermission) { vm.GetPosition(); }
-    LaunchedEffect(vm.userPosition) { vm.CenterCamera(cameraState) }
+    LaunchedEffect(vm.userPosition != null) { vm.CenterCamera(cameraState) }
 
     Box(modifier = Modifier.fillMaxSize()) {
 
@@ -169,9 +169,11 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                     append("]}")
                 }
 
-                val source = rememberGeoJsonSource(
-                    data = GeoJsonData.JsonString(geoJson)
-                )
+
+                val userGeoJson = """{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[${vm.userPosition?.longitude},${vm.userPosition?.latitude}]}}]}"""
+                val source = rememberGeoJsonSource(data = GeoJsonData.JsonString(geoJson))
+                val userSource = rememberGeoJsonSource(data = GeoJsonData.JsonString(userGeoJson))
+
                 //Cercle invisible pr cliquer + gros que le bouton
                 CircleLayer(
                     id = "musics-hitbox-layer",
@@ -188,6 +190,13 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                     source = source,
                     radius = const(8.dp),
                     color = const(Color.Red)
+                )
+
+                CircleLayer(
+                    id = "user-layer",
+                    source = userSource,
+                    radius = const(8.dp),
+                    color = const(Color.Blue)
                 )
             }
         }

@@ -7,6 +7,7 @@ import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.MediaPlayer
+import android.os.Looper
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +18,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodDto
 import ca.uqac.cours.moodsic_projetlibre_2026.repositories.MoodRepository
+import com.google.android.gms.location.LocationCallback
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlinx.coroutines.Dispatchers
@@ -62,18 +66,22 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
     private var musicPlayer: MediaPlayer? = null
 
     @SuppressLint("MissingPermission")
-    suspend fun GetPosition(){
-        if (hasPermission) {
-
-            LocationServices.getFusedLocationProviderClient(context)
-                .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
-                .addOnSuccessListener { loc ->
-                    Log.d("LOC", "position reçue : $loc")
-                    loc?.let { userPosition = Position(longitude = it.longitude, latitude = it.latitude) }
+    fun GetPosition() {
+        if (!hasPermission) return
+        val request = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 2000L)
+            .setMinUpdateDistanceMeters(1.5f) //Empeche qu'à chaque frame le position soit décalé un tout petit peu, horrible sinon
+            .build()
+        val callback = object : LocationCallback() {
+            override fun onLocationResult(result: LocationResult) {
+                result.lastLocation?.let {
+                    userPosition = Position(longitude = it.longitude, latitude = it.latitude)
                 }
-                .addOnFailureListener { Log.e("LOC", "échec localisation", it) }
             }
         }
+
+        LocationServices.getFusedLocationProviderClient(context)
+            .requestLocationUpdates(request, callback, Looper.getMainLooper())
+    }
 
     suspend fun CenterCamera(cameraState : CameraState){
         userPosition?.let { cameraState.animateTo(CameraPosition(target = it, zoom = 16.0)) }
