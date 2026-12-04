@@ -11,6 +11,7 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.DpOffset
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -51,6 +52,7 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
     var musicsAround by mutableStateOf<List<MoodDto>>(emptyList())
 
     //Affichage Music seleted
+    var PictureUrl by mutableStateOf("")
 
     var isShowingAMusic :Boolean by mutableStateOf(false)
     var musicShown by mutableStateOf<MoodDto?>(null)
@@ -152,6 +154,9 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    fun GetScreenPositionWithWorldPosition(position : Position, cameraState : CameraState) : DpOffset? {
+        return cameraState.projection?.screenLocationFromPosition(Position(longitude = position.longitude, latitude = position.latitude))
+    }
 
 
 }

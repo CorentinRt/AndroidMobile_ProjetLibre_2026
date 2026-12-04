@@ -4,8 +4,8 @@ import android.Manifest
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import ca.uqac.cours.moodsic_projetlibre_2026.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -27,19 +29,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import ca.uqac.cours.moodsic_projetlibre_2026.R
 import ca.uqac.cours.moodsic_projetlibre_2026.components.SkeletonBox
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.HomeScreenViewModel
-import coil.compose.AsyncImage
 import coil.compose.SubcomposeAsyncImage
 import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.flow.debounce
@@ -55,6 +63,7 @@ import org.maplibre.compose.sources.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.compose.util.ClickResult
 import org.maplibre.spatialk.geojson.Position
+
 
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier, vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
@@ -181,10 +190,23 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                     color = const(Color.Red)
                 )
             }
-
         }
 
         if (vm.isShowingAMusic){
+
+            //Bulle d'info sur musique
+            val cameraPosition = cameraState.position
+
+            val music = vm.musicShown
+            if (music != null) {
+                val dpOffset = remember(cameraPosition, music) {
+                    vm.GetScreenPositionWithWorldPosition(
+                        Position(longitude = music.longitude, latitude = music.latitude),
+                        cameraState
+                    )
+                }
+                if (dpOffset != null) MapBubble(dpOffset, vm)
+            }
             Box(
                 modifier = Modifier.align(Alignment.BottomCenter)
                     .fillMaxWidth()
@@ -199,11 +221,11 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                     Row(modifier = Modifier.fillMaxSize()) {
 
                         if (vm.musicShown?.photo_url != null){
-                            val url = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
+                            vm.PictureUrl = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
                                 vm.musicShown!!.photo_url)
 
                             SubcomposeAsyncImage(
-                                model = url,
+                                model = vm.PictureUrl,
                                 contentDescription = null,
                                 modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp, vertical = 3.dp),
                                 contentScale = ContentScale.Crop,
@@ -249,6 +271,33 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                     }
                 }
             }
+        }
+    }
+}
+@Composable
+fun MapBubble(position: DpOffset, vm : HomeScreenViewModel) {
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    val density = LocalDensity.current
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.onSizeChanged { size = it }.offset(
+            x = position.x - with(density) { (size.width / 2).toDp() },
+            y = position.y - with(density) { size.height.toDp() } - 12.dp
+        )
+    ) {
+        Box(
+            Modifier.background(Color.White, RoundedCornerShape(12.dp)).padding(8.dp)) {
+            SubcomposeAsyncImage(
+                model = vm.PictureUrl,
+                contentDescription = null,
+                modifier = Modifier.size(120.dp)  .padding(horizontal = 4.dp, vertical = 3.dp),
+                contentScale = ContentScale.Crop,
+                loading = { SkeletonBox(modifier = Modifier.fillMaxSize()) },
+                error = { Image(painter = painterResource(R.drawable.placeholder), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) },
+                onError = { Log.e("IMG", "erreur Coil : ${it.result.throwable}") },
+                onSuccess = { Log.d("IMG", "image chargée") }
+            )
         }
     }
 }
