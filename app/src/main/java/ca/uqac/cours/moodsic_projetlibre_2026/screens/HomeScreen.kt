@@ -23,7 +23,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -189,14 +191,14 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                     id = "musics-layer",
                     source = source,
                     radius = const(8.dp),
-                    color = const(Color.Red)
+                    color = const(Color(0xFFBA2C73))    // flashy Rose
                 )
 
                 CircleLayer(
                     id = "user-layer",
                     source = userSource,
                     radius = const(8.dp),
-                    color = const(Color.Blue)
+                    color = const(Color(0xFF6D3B47))    // purple
                 )
             }
         }
@@ -220,12 +222,19 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                 modifier = Modifier.align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .height(120.dp)
-                    .background(Color.White, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                    .background(
+                        MaterialTheme.colorScheme.surface,
+                        RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+                    )
                     .padding(16.dp)
             )
             {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    Text(vm.musicShown?.track_title ?: stringResource(R.string.NoMusic))
+                    Text(
+                        vm.musicShown?.track_title ?: stringResource(R.string.NoMusic),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.titleMedium
+                    )
                     Spacer(modifier = Modifier.height(5.dp))
                     Row(modifier = Modifier.fillMaxSize()) {
 
@@ -253,29 +262,53 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                         }
 
                         Column(modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )){
-                            Text(stringResource(R.string.track_title))
-                            Text(stringResource(R.string.artist))
+                            Text(
+                                if (vm.musicShown != null){
+                                    vm.musicShown!!.track_title
+                                }
+                                else{
+                                    stringResource(R.string.track_title)
+                                },
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                if (vm.musicShown != null){
+                                    vm.musicShown!!.artist_name
+                                }
+                                else{
+                                    stringResource(R.string.artist)
+                                },
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                         Column(modifier = Modifier.weight(50f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )) {
                             Row()
                             {
-                                Button(onClick = { vm.playMusic() }) {
+                                Button(
+                                    onClick = { vm.playMusic() },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
+                                    )
+                                ) {
                                     Icon(
                                         imageVector = Icons.Filled.PlayArrow,
                                         contentDescription = "Lire l'aperçu"
                                     )
                                 }
-                                Button(onClick = onGoToSeeMoodClicked){
+                                Button(
+                                    onClick = onGoToSeeMoodClicked,
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.secondary,
+                                        contentColor = MaterialTheme.colorScheme.onSecondary
+                                    )
+                                ){
                                     Icon(
                                         imageVector = Icons.Filled.Add,
                                         contentDescription = "ouvrir Mood"
                                     )
                                 }
                             }
-
-
-                            Text(stringResource(R.string.track_title))
-                            Text(stringResource(R.string.artist))
                         }
                     }
                 }
@@ -296,7 +329,10 @@ fun MapBubble(position: DpOffset, vm : HomeScreenViewModel) {
         )
     ) {
         Box(
-            Modifier.background(Color.White, RoundedCornerShape(12.dp)).padding(8.dp)) {
+            Modifier.background(
+                MaterialTheme.colorScheme.surface,
+                RoundedCornerShape(12.dp)).padding(8.dp)
+        ) {
             SubcomposeAsyncImage(
                 model = vm.PictureUrl,
                 contentDescription = null,

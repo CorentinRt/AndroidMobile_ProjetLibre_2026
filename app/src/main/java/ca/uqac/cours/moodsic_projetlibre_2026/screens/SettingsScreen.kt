@@ -1,6 +1,7 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.screens
 
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +10,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -81,6 +84,7 @@ fun SettingsContent(
     Box(
         modifier = modifier
         .fillMaxHeight()
+        .background(MaterialTheme.colorScheme.background)
         .padding(top = 16.dp)
     ){
         ListSettings(
@@ -134,7 +138,8 @@ fun SwitchSetting(
     ) {
         Icon(
             painter = painterResource(icon),
-            contentDescription = contentDescription
+            contentDescription = contentDescription,
+            tint = MaterialTheme.colorScheme.primary
         )
 
         Text(
@@ -142,14 +147,23 @@ fun SwitchSetting(
             text = name,
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
-            textAlign = TextAlign.Left
+            textAlign = TextAlign.Left,
+            color = MaterialTheme.colorScheme.onBackground
         )
 
         Switch(
             checked = checked,
             onCheckedChange = {
                 onCheckedChange(it)
-            }
+            },
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                checkedTrackColor = MaterialTheme.colorScheme.primary,
+                checkedBorderColor = MaterialTheme.colorScheme.primary,
+                uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
+                uncheckedBorderColor = MaterialTheme.colorScheme.outline
+            )
         )
     }
 }

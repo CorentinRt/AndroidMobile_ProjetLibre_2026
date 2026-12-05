@@ -66,7 +66,7 @@ fun TopBarApp(
                 .padding(vertical = 4.dp),
             painter = painterResource(R.drawable.moodsic_logo),
             contentDescription = "Logo Application Moodsic",
-            tint = Color.Unspecified
+            tint = MaterialTheme.colorScheme.primary
         )
 
         Text(

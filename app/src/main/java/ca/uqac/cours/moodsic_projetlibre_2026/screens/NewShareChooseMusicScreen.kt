@@ -472,13 +472,11 @@ fun PreviewMoodOnMap(
                     data = GeoJsonData.JsonString(geoJson)
                 )
 
-                val markerColor = MaterialTheme.colorScheme.primary
-
                 CircleLayer(
                     id = "musics-layer",
                     source = source,
                     radius = const(8.dp),
-                    color = const(markerColor)
+                    color = const(Color(0xFFBA2C73))    // flashy Rose
                 )
             }
         }
