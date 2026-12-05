@@ -1,6 +1,11 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.navigation
 
 import android.content.Context
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -99,7 +104,39 @@ fun MoodSicApp(
         NavHost(
             modifier = Modifier.padding(innerPadding),
             navController = navController,
-            startDestination = startingPage
+            startDestination = startingPage,
+            enterTransition = {
+                fadeIn(
+                    animationSpec = tween(300)
+                ) + slideInHorizontally(
+                    initialOffsetX = { it / 4 },
+                    animationSpec = tween(300)
+                )
+            },
+            exitTransition = {
+                fadeOut(
+                    animationSpec = tween(300)
+                ) + slideOutHorizontally(
+                    targetOffsetX = { -it / 4 },
+                    animationSpec = tween(300)
+                )
+            },
+            popEnterTransition = {
+                fadeIn(
+                    animationSpec = tween(300)
+                ) + slideInHorizontally(
+                    initialOffsetX = { -it / 4 },
+                    animationSpec = tween(300)
+                )
+            },
+            popExitTransition = {
+                fadeOut(
+                    animationSpec = tween(300)
+                ) + slideOutHorizontally(
+                    targetOffsetX = { it / 4 },
+                    animationSpec = tween(300)
+                )
+            }
         ){
             composable(homeRoute){
                 HomeScreen(
