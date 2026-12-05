@@ -3,6 +3,7 @@ package ca.uqac.cours.moodsic_projetlibre_2026.screens
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -40,6 +42,7 @@ fun RegisterScreen(registerViewModel : RegisterViewModel , onGoToHome: () -> Uni
         modifier = Modifier,
         email = registerViewModel.email,
         mdp = registerViewModel.mdp,
+        isLoading = registerViewModel.isLoading,
         onTextFieldEmailChange = {
             registerViewModel.email = it
         },
@@ -67,16 +70,39 @@ fun RegisterScreen(registerViewModel : RegisterViewModel , onGoToHome: () -> Uni
 
 @Preview(showBackground = true)
 @Composable
+fun RegisterScreenLoadingPreview(){
+    RegisterScreenContent(
+        isLoading = true
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
 fun RegisterScreenContent(
     modifier: Modifier = Modifier,
     email: String = "email",
     mdp: String = "mdp",
+    isLoading: Boolean = false,
     onTextFieldEmailChange: (String) -> Unit = {},
     onTextFieldMdpChange: (String) -> Unit = {},
     onClickSignUp: () -> Unit = {},
     onClickSignIn: () -> Unit = {},
     onClickSignWithGoogle: () -> Unit = {}
 ){
+    if (isLoading) {
+        Box(
+            modifier = modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator(
+                modifier = Modifier
+                    .size(250.dp),
+                strokeWidth = 4.dp
+            )
+        }
+        return
+    }
+
     Column(modifier = modifier.fillMaxSize() , horizontalAlignment = Alignment.CenterHorizontally){
         Spacer(modifier = Modifier.height(50.dp))
         Image(

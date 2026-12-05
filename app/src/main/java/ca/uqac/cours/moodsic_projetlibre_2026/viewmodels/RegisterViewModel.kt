@@ -33,19 +33,30 @@ class RegisterViewModel : ViewModel() {
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    var isLoading by mutableStateOf(false)
+        private set
 
     fun signUp(emailSaisi: String, mdpSaisi: String, onGoToHome: () -> Unit) {
         Log.d("AUTH", "signUp cliqué, email=$emailSaisi, mdp=$mdpSaisi")
         viewModelScope.launch {
+            isLoading = true
+            errorMessage = null
+
             try{
                 SupabaseClientProvider.client.auth.signUpWith(Email) {
                     email = emailSaisi
                     password = mdpSaisi
                 }
+
+                isLoggedIn = true
+                onGoToHome()
             }
             catch (e: Exception) {
                 Log.e("AUTH", "signUp failed", e)
                 errorMessage = e.message
+            }
+            finally {
+                isLoading = false
             }
         }
     }
@@ -53,16 +64,24 @@ class RegisterViewModel : ViewModel() {
 
     fun signIn(emailSaisi: String, mdpSaisi: String , onGoToHome: () -> Unit) {
         viewModelScope.launch {
+            isLoading = true
+            errorMessage = null
+
             try{
                 SupabaseClientProvider.client.auth.signInWith(Email) {
                     email = emailSaisi
                     password = mdpSaisi
                 }
+
+                isLoggedIn = true
+                onGoToHome()
             }
             catch (e: Exception) {
                 errorMessage = e.message
             }
-            onGoToHome();
+            finally {
+                isLoading = false
+            }
         }
     }
 
