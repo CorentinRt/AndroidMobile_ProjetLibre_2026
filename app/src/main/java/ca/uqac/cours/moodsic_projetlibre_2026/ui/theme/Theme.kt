@@ -1,6 +1,6 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.ui.theme
 
-import android.app.Activity
+import android.R.id.primary
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -12,11 +12,46 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+
+    // Main Colors (Btns and Interactables)
+    primary = HotRose,
+    onPrimary = TextWhite,
+
+    // Secondary Colors
+    secondary = WinePlum,
+    onSecondary = TextWhite,
+
+    // Tertiary Colors
+    tertiary = VintageGrape,
+    onTertiary = TextWhite,
+
+    // Backgrounds
+    background = PrussianBlue,
+    onBackground = TextWhite,
+
+    // Surfaces (Menus and Fields)
+    surface = SpaceIndigo,
+    onSurface = TextWhite,
+
+    // Secondary Surfaces
+    surfaceVariant = VintageGrape,
+    onSurfaceVariant = TextGrey,
+
+    // Borders
+    outline = WinePlum,
+
+    // Colors Containers
+    primaryContainer = WinePlum,
+    onPrimaryContainer = TextWhite,
+
+    secondaryContainer = VintageGrape,
+    onSecondaryContainer = TextWhite,
+
+    tertiaryContainer = SpaceIndigo,
+    onTertiaryContainer = TextWhite
 )
 
+/*
 private val LightColorScheme = lightColorScheme(
     primary = Purple40,
     secondary = PurpleGrey40,
@@ -32,6 +67,7 @@ private val LightColorScheme = lightColorScheme(
     onSurface = Color(0xFF1C1B1F),
     */
 )
+*/
 
 @Composable
 fun Moodsic_ProjetLibre_2026Theme(
@@ -40,6 +76,7 @@ fun Moodsic_ProjetLibre_2026Theme(
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
+    /*
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
@@ -49,9 +86,10 @@ fun Moodsic_ProjetLibre_2026Theme(
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
+    */
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = DarkColorScheme,
         typography = Typography,
         content = content
     )

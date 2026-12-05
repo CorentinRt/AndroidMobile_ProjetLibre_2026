@@ -6,13 +6,16 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ca.uqac.cours.moodsic_projetlibre_2026.R
 
@@ -26,12 +29,24 @@ fun BottomBarApp(
     onGoToUserInfosClicked: () -> Unit = {},
     onGoToSettingsClicked: () -> Unit = {}
 ){
+    val colorsNav = NavigationBarItemDefaults.colors(
+        selectedIconColor = MaterialTheme.colorScheme.primary,
+        selectedTextColor = MaterialTheme.colorScheme.primary,
+        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        indicatorColor = MaterialTheme.colorScheme.tertiary
+    )
+
     NavigationBar(
-        modifier = modifier
+        modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        tonalElevation = 0.dp
     ){
         // Home Item
         NavigationBarItem(
             selected = currentDestination == "home",
+            colors = colorsNav,
             onClick = {
                 onGoToHomeClicked()
             },
@@ -52,6 +67,7 @@ fun BottomBarApp(
         // New Share Item
         NavigationBarItem(
             selected = currentDestination.contains("new_share", true),
+            colors = colorsNav,
             onClick = {
                 onGoToNewShareClicked()
             },
@@ -72,6 +88,7 @@ fun BottomBarApp(
         // User Infos Item
         NavigationBarItem(
             selected = currentDestination == "user_infos",
+            colors = colorsNav,
             onClick = {
                 onGoToUserInfosClicked()
             },
@@ -92,6 +109,7 @@ fun BottomBarApp(
         // Settings Item
         NavigationBarItem(
             selected = currentDestination == "settings",
+            colors = colorsNav,
             onClick = {
                 onGoToSettingsClicked()
             },

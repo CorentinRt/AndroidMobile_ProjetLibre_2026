@@ -2,10 +2,17 @@ package ca.uqac.cours.moodsic_projetlibre_2026.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Main Colors
+val PrussianBlue = Color(0xFF191D32)
+val SpaceIndigo = Color(0xFF282F44)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Secondary Colors
+val VintageGrape = Color(0xFF453A49)
+val WinePlum = Color(0xFF6D3B47)
+
+// Highlight Colors
+val HotRose = Color(0xFFBA2C73)
+
+// Text Colors
+val TextWhite = Color(0xFFFFFFFF)
+val TextGrey = Color(0xFFB9B8C5)
