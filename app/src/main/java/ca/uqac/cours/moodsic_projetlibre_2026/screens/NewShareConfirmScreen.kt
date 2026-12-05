@@ -120,7 +120,9 @@ fun NewShareConfirmContent(
             CircularProgressIndicator(
                 modifier = Modifier
                     .fillMaxWidth(0.9f)
-                    .aspectRatio(1f)
+                    .aspectRatio(1f),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant
             )
         }
     }
@@ -178,8 +180,8 @@ fun NewShareConfirmContent(
                 modifier = Modifier
                     .height(60.dp).fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondary,
-                    contentColor = MaterialTheme.colorScheme.onSecondary
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Icon(
@@ -208,7 +210,10 @@ fun SimpleTrackPrevisualisation(
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         onClick = {
             onClickTrackPrevisualisation()
-        }
+        },
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        )
     ){
         Row(
             modifier = Modifier.fillMaxSize(),
@@ -244,7 +249,8 @@ fun SimpleTrackPrevisualisation(
                         fontSize = 18.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
 
@@ -258,14 +264,17 @@ fun SimpleTrackPrevisualisation(
                         text = artistName,
                         fontSize = 14.sp,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
             if (isPlaying){
                 LinearProgressIndicator(
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
             }
             else{
@@ -282,7 +291,11 @@ fun SimpleTrackPrevisualisation(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(12.dp),
                     onClick = onTogglePlayTrack,
-                    shape = CircleShape
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    )
                 ){
                     Icon(
                         painter =
@@ -290,7 +303,8 @@ fun SimpleTrackPrevisualisation(
                                 painterResource(R.drawable.pause)
                             else
                                 painterResource(R.drawable.play),
-                        contentDescription = "Play Track"
+                        contentDescription = "Play Track",
+                        tint = MaterialTheme.colorScheme.onPrimary
                     )
                 }
             }
@@ -342,6 +356,9 @@ fun GhostTrackPrevisualisation(
     Card(
         modifier = modifier,
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        )
     ){
 
         Row(

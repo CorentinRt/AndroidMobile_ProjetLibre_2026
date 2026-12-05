@@ -2,6 +2,7 @@ package ca.uqac.cours.moodsic_projetlibre_2026.screens
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -101,8 +103,6 @@ fun NewShareChooseMusicScreen(
             )
         }
     }
-
-    val coroutineScope = rememberCoroutineScope()
 
     NewShareChooseMusicContent(
         modifier = modifier,
@@ -181,6 +181,7 @@ fun NewShareChooseMusicContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Top
@@ -247,13 +248,13 @@ fun NewShareChooseMusicContent(
                 },
                 modifier = Modifier.height(60.dp).fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondary,
-                    contentColor = MaterialTheme.colorScheme.onSecondary
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Icon(
                     imageVector = Icons.Default.Check,
-                    contentDescription = "Restart Photo"
+                    contentDescription = "Confirm Music"
                 )
             }
         }
@@ -274,9 +275,12 @@ fun ChooseMusicContainer(
 ){
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 8.dp
+            defaultElevation = 2.dp
         )
     ) {
         Box(
@@ -295,7 +299,21 @@ fun ChooseMusicContainer(
                         )
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
+                    singleLine = true,
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = MaterialTheme.colorScheme.surface,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                        disabledContainerColor = MaterialTheme.colorScheme.surface,
+                        focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                        unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                        focusedLabelColor = MaterialTheme.colorScheme.primary,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        cursorColor = MaterialTheme.colorScheme.primary,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -316,7 +334,9 @@ fun ChooseMusicContainer(
                     selectedTrack?.let {
                         Text(
                             text = stringResource(R.string.choose_music_selectionprefix) + " : " + it.title + "-" + it.artist.name,
-                            style = MaterialTheme.typography.bodyMedium
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                         )
                     }
 
@@ -360,7 +380,10 @@ fun MusicPropositionsList(
                 onTogglePlayTrack = onSelectTrack
             )
 
-            HorizontalDivider()
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+                thickness = 0.5.dp
+            )
         }
     }
 }
@@ -414,9 +437,12 @@ fun PreviewMoodOnMap(
 ){
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 8.dp
+            defaultElevation = 2.dp
         )
     ) {
         if (cameraState == null) {
@@ -446,11 +472,13 @@ fun PreviewMoodOnMap(
                     data = GeoJsonData.JsonString(geoJson)
                 )
 
+                val markerColor = MaterialTheme.colorScheme.primary
+
                 CircleLayer(
                     id = "musics-layer",
                     source = source,
                     radius = const(8.dp),
-                    color = const(Color.Red)
+                    color = const(markerColor)
                 )
             }
         }
