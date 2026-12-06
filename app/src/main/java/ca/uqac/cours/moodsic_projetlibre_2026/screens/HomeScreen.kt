@@ -7,10 +7,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -218,6 +220,7 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                 }
                 if (dpOffset != null) MapBubble(dpOffset, vm)
             }
+
             Box(
                 modifier = Modifier.align(Alignment.BottomCenter)
                     .fillMaxWidth()
@@ -243,9 +246,9 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                                 vm.musicShown!!.photo_url)
 
                             SubcomposeAsyncImage(
-                                model = vm.PictureUrl,
+                                model = vm.musicShown!!.album_cover_url,
                                 contentDescription = null,
-                                modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp, vertical = 3.dp),
+                                modifier = Modifier.fillMaxHeight().aspectRatio(1f).padding(horizontal = 4.dp, vertical = 3.dp),
                                 contentScale = ContentScale.Crop,
                                 loading = { SkeletonBox(modifier = Modifier.fillMaxSize()) },
                                 error = { Image(painter = painterResource(R.drawable.placeholder), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) },
@@ -257,11 +260,12 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                             Image(
                                 painter = painterResource(R.drawable.placeholder),
                                 contentDescription = null,
-                                modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp)
+                                modifier = Modifier.aspectRatio(1f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp)
                             )
                         }
 
-                        Column(modifier = Modifier.weight(25f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )){
+
+                        Column(modifier = Modifier.weight(1f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )){
                             Text(
                                 if (vm.musicShown != null){
                                     vm.musicShown!!.track_title
@@ -281,8 +285,8 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Column(modifier = Modifier.weight(50f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )) {
-                            Row()
+                        Column(modifier = Modifier.weight(2f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )) {
+                            Row( modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceBetween,)
                             {
                                 Button(
                                     onClick = { vm.playMusic() },
