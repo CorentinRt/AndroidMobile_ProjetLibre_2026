@@ -88,6 +88,8 @@ if (localPropsFile.exists()) {
         implementation("com.squareup.retrofit2:retrofit:2.11.0")
         implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 
+        implementation("androidx.datastore:datastore-preferences:1.2.1")
+
         implementation("androidx.compose.material:material-icons-core") //Pour get les icons de base
         implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
         implementation("androidx.navigation:navigation-compose:2.10.2")

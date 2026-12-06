@@ -14,8 +14,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.DpOffset
 import androidx.core.content.ContextCompat
+import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import ca.uqac.cours.moodsic_projetlibre_2026.Datastore.positionDS
 import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodDto
 import ca.uqac.cours.moodsic_projetlibre_2026.repositories.MoodRepository
 import com.google.android.gms.location.LocationCallback
@@ -24,6 +26,7 @@ import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
@@ -37,6 +40,9 @@ import org.maplibre.spatialk.geojson.Position
 import java.net.URL
 
 class HomeScreenViewModel(application: Application) : AndroidViewModel(application) {
+
+    val positionDataStore : positionDS = positionDS()
+
 
     val context: Context = application.applicationContext
 
@@ -52,6 +58,7 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
     val moodRepo: MoodRepository = MoodRepository(context)
 
 
+
     //points d'interet
     var musicsAround by mutableStateOf<List<MoodDto>>(emptyList())
 
@@ -65,6 +72,19 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     private var musicPlayer: MediaPlayer? = null
 
+    //Recup position avant première rep du GPS
+    init {
+        viewModelScope.launch {
+            if (userPosition == null) {
+                positionDataStore.getPosition(context)?.let { (lon, lat) ->
+                    if (userPosition == null) {
+                        userPosition = Position(longitude = lon, latitude = lat)
+                    }
+                }
+            }
+        }
+    }
+
     @SuppressLint("MissingPermission")
     fun GetPosition() {
         if (!hasPermission) return
@@ -75,6 +95,11 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
             override fun onLocationResult(result: LocationResult) {
                 result.lastLocation?.let {
                     userPosition = Position(longitude = it.longitude, latitude = it.latitude)
+                    userPosition?.let { pos->
+                        viewModelScope.launch {
+                            positionDataStore.savePosition(latitude = pos.latitude, longitude = pos.longitude , context = context)
+                        }
+                    }
                 }
             }
         }
