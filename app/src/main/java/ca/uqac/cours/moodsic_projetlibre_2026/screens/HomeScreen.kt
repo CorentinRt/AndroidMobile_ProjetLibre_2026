@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -286,32 +288,20 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                             )
                         }
                         Column(modifier = Modifier.weight(2f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )) {
-                            Row( modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceBetween,)
+                            Row( modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically)
                             {
-                                Button(
-                                    onClick = { vm.playMusic() },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary
-                                    )
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.PlayArrow,
-                                        contentDescription = "Lire l'aperçu"
-                                    )
-                                }
-                                Button(
-                                    onClick = onGoToSeeMoodClicked,
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.secondary,
-                                        contentColor = MaterialTheme.colorScheme.onSecondary
-                                    )
-                                ){
-                                    Icon(
-                                        imageVector = Icons.Filled.Add,
-                                        contentDescription = "ouvrir Mood"
-                                    )
-                                }
+                                Button(modifier = Modifier.weight(1f) , onClick = onGoToSeeMoodClicked, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary), contentPadding = PaddingValues(12.dp)) {
+                                    Icon(modifier = Modifier.fillMaxSize().aspectRatio(1f) ,  imageVector = Icons.Filled.Add, contentDescription = "ouvrir Mood") }
+
+                                Spacer(modifier = Modifier.weight(0.2f))
+
+                                if (vm.isPlaying) LinearProgressIndicator(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.surfaceVariant)
+                                    else Box(modifier = Modifier.weight(1f))
+
+                                Spacer(modifier = Modifier.weight(0.2f))
+
+                                Button(modifier = Modifier.weight(1f) , onClick = { vm.isPlaying = true ; vm.playMusic() }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary), contentPadding = PaddingValues(12.dp)) {
+                                    Icon(modifier = Modifier.fillMaxSize() ,imageVector = Icons.Filled.PlayArrow, contentDescription = "Lire l'aperçu") }
                             }
                         }
                     }

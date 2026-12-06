@@ -60,7 +60,7 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     var isShowingAMusic :Boolean by mutableStateOf(false)
     var musicShown by mutableStateOf<MoodDto?>(null)
-
+    var isPlaying : Boolean by mutableStateOf(false)
 
 
     private var musicPlayer: MediaPlayer? = null
