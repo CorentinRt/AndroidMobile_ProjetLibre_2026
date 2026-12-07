@@ -17,6 +17,8 @@ import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import ca.uqac.cours.moodsic_projetlibre_2026.BuildConfig
+import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.UserDto
+import ca.uqac.cours.moodsic_projetlibre_2026.repositories.UserRepository
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.Email
@@ -24,6 +26,8 @@ import io.github.jan.supabase.auth.providers.builtin.IDToken
 import kotlinx.coroutines.launch
 
 class RegisterViewModel : ViewModel() {
+    val userRepository = UserRepository();
+
     var email by mutableStateOf("")
     var mdp by mutableStateOf("")
 
@@ -47,6 +51,7 @@ class RegisterViewModel : ViewModel() {
                     email = emailSaisi
                     password = mdpSaisi
                 }
+                createUserIfNeeded()
 
                 isLoggedIn = true
                 onGoToHome()
@@ -111,6 +116,7 @@ class RegisterViewModel : ViewModel() {
                         this.idToken = idToken
                         provider = Google
                     }
+                    createUserIfNeeded()
                     isLoggedIn = true
                     onGoToHome();
                 }
@@ -122,10 +128,15 @@ class RegisterViewModel : ViewModel() {
         }
     }
 
-/*
-    fun createUser(){
-        SupabaseClientProvider.client.auth.get
+
+    private suspend fun createUserIfNeeded() {
+        val userId = SupabaseClientProvider.client.auth.currentUserOrNull()?.id
+            ?: throw IllegalStateException("Pas d'user connecté après authentification")
+
+        if (userRepository.getUser(userId) == null) {
+            userRepository.addUser(UserDto(id = userId, nb_created_mood = 0,  pseudo = "undefined", profil_picture_url = null))
+        }
     }
-*/
+
 
 }

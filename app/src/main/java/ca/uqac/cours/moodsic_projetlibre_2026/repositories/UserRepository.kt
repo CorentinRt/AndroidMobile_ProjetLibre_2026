@@ -11,13 +11,13 @@ class UserRepository {
         SupabaseClientProvider.client.from("Users").insert(user)
     }
 
-    suspend fun getUser(id : String) : UserDto {
+    suspend fun getUser(id : String) : UserDto? {
        return SupabaseClientProvider.client.from("Users").select(columns = Columns.list("id" , "pseudo" , "nb_created_mood", "profil_picture_url") )
         {
             filter {
                 eq("id", id)
             }
-        }.decodeSingle<UserDto>()
+        }.decodeSingleOrNull<UserDto>()
     }
 
     suspend fun updateUser(user: UserDto) {
