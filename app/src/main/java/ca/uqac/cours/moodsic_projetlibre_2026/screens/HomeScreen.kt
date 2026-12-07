@@ -234,77 +234,24 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                     .padding(16.dp)
             )
             {
-                Column(modifier = Modifier.fillMaxSize()) {
-                    Text(
-                        vm.musicShown?.track_title ?: stringResource(R.string.NoMusic),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Spacer(modifier = Modifier.height(5.dp))
-                    Row(modifier = Modifier.fillMaxSize()) {
+                SimpleTrackPrevisualisation(
+                    modifier = Modifier.fillMaxSize(),
+                    title = vm.musicShown?.track_title ?: stringResource(R.string.NoMusic),
+                    artistName = vm.musicShown?.artist_name ?: stringResource(R.string.NoMusic),
+                    albumCover = vm.musicShown?.album_cover_url ?: "",
+                    isPlaying = vm.isPlaying,
+                    onTogglePlayTrack = {
+                        vm.isPlaying = true
+                        vm.playMusic()
+                    },
+                    onClickTrackPrevisualisation = onGoToSeeMoodClicked
+                )
 
-                        if (vm.musicShown?.photo_url != null){
-                            vm.PictureUrl = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
-                                vm.musicShown!!.photo_url)
-
-                            SubcomposeAsyncImage(
-                                model = vm.musicShown!!.album_cover_url,
-                                contentDescription = null,
-                                modifier = Modifier.fillMaxHeight().aspectRatio(1f).padding(horizontal = 4.dp, vertical = 3.dp),
-                                contentScale = ContentScale.Crop,
-                                loading = { SkeletonBox(modifier = Modifier.fillMaxSize()) },
-                                error = { Image(painter = painterResource(R.drawable.placeholder), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) },
-                                onError = { Log.e("IMG", "erreur Coil : ${it.result.throwable}") },
-                                onSuccess = { Log.d("IMG", "image chargée") }
-                            )
-                        }
-                        else {
-                            Image(
-                                painter = painterResource(R.drawable.placeholder),
-                                contentDescription = null,
-                                modifier = Modifier.aspectRatio(1f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp)
-                            )
-                        }
-
-
-                        Column(modifier = Modifier.weight(1f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )){
-                            Text(
-                                if (vm.musicShown != null){
-                                    vm.musicShown!!.track_title
-                                }
-                                else{
-                                    stringResource(R.string.track_title)
-                                },
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                if (vm.musicShown != null){
-                                    vm.musicShown!!.artist_name
-                                }
-                                else{
-                                    stringResource(R.string.artist)
-                                },
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Column(modifier = Modifier.weight(2f).fillMaxHeight().padding(horizontal = 4.dp , vertical = 3.dp )) {
-                            Row( modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically)
-                            {
-                                Button(modifier = Modifier.weight(1f) , onClick = onGoToSeeMoodClicked, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary), contentPadding = PaddingValues(12.dp)) {
-                                    Icon(modifier = Modifier.fillMaxSize().aspectRatio(1f) ,  imageVector = Icons.Filled.Add, contentDescription = "ouvrir Mood") }
-
-                                Spacer(modifier = Modifier.weight(0.2f))
-
-                                if (vm.isPlaying) LinearProgressIndicator(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.surfaceVariant)
-                                    else Box(modifier = Modifier.weight(1f))
-
-                                Spacer(modifier = Modifier.weight(0.2f))
-
-                                Button(modifier = Modifier.weight(1f) , onClick = { vm.isPlaying = true ; vm.playMusic() }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary), contentPadding = PaddingValues(12.dp)) {
-                                    Icon(modifier = Modifier.fillMaxSize() ,imageVector = Icons.Filled.PlayArrow, contentDescription = "Lire l'aperçu") }
-                            }
-                        }
-                    }
+                if (vm.musicShown?.photo_url != null) {
+                    vm.PictureUrl =
+                        SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
+                            vm.musicShown!!.photo_url
+                        )
                 }
             }
         }

@@ -53,6 +53,7 @@ fun MoodSicApp(
 
     val currentRoute = navBackStackEntry?.destination?.route
 
+    val homeAndSeeMoodRouteSubGraph = "home_and_see_mood_route_subgraph"
     val homeRoute = "home"
     val registerRoute = "register"
     val newShareRouteSubGraph = "new_share_sub_graph"
@@ -72,7 +73,7 @@ fun MoodSicApp(
         currentDestination =
             if (currentRoute != null) currentRoute else homeRoute,
         onGoToHomeClicked = {
-            navController.navigate(homeRoute){
+            navController.navigate(homeAndSeeMoodRouteSubGraph){
                 popUpTo(newShareRouteSubGraph){
                     inclusive = true
                 }
@@ -138,14 +139,81 @@ fun MoodSicApp(
                 )
             }
         ){
-            composable(homeRoute){
-                HomeScreen(
-                    modifier,
-                    homeScreenViewModel,
-                    onGoToSeeMoodClicked = {
-                        navController.navigate(seeMoodRoute)
+            navigation(
+                route = homeAndSeeMoodRouteSubGraph,
+                startDestination = homeRoute
+            ){
+                composable(homeRoute){ backStackEntry ->
+                    val shareGraphEntry = remember(backStackEntry) {
+                        navController.getBackStackEntry(homeAndSeeMoodRouteSubGraph)
                     }
-                )
+
+                    val musicPlayerViewModel: NewShareMusicPlayerViewModel = viewModel(
+                        viewModelStoreOwner = shareGraphEntry,
+                        factory = viewModelFactory {
+                            initializer {
+                                NewShareMusicPlayerViewModel(
+                                    context = context.applicationContext
+                                )
+                            }
+                        }
+                    )
+
+                    HomeScreen(
+                        modifier,
+                        homeScreenViewModel,
+                        onGoToSeeMoodClicked = {
+                            navController.navigate(seeMoodRoute)
+                        }
+                    )
+                }
+
+                composable(seeMoodRoute){ backStackEntry ->
+
+                    val seeMoodEntry = remember(backStackEntry) {
+                        navController.getBackStackEntry(seeMoodRoute)
+                    }
+
+                    val newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel = viewModel(
+                        viewModelStoreOwner = seeMoodEntry,
+                        factory = viewModelFactory {
+                            initializer {
+                                NewShareMusicPlayerViewModel(
+                                    context = context.applicationContext
+                                )
+                            }
+                        }
+                    )
+
+                    var url = ""
+
+                    if (homeScreenViewModel.musicShown?.photo_url != null) {
+                        url = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
+                            homeScreenViewModel.musicShown!!.photo_url
+                        )
+                    }
+
+                    var title = "None Title"
+                    var artistName = "None Name"
+                    var albumCover = ""
+
+                    if (homeScreenViewModel.musicShown != null){
+                        title = homeScreenViewModel.musicShown!!.track_title
+                        artistName = homeScreenViewModel.musicShown!!.artist_name
+
+                        if (homeScreenViewModel.musicShown!!.album_cover_url != null){
+                            albumCover = homeScreenViewModel.musicShown!!.album_cover_url.toString()
+                        }
+                    }
+
+                    SeeMoodScreen(
+                        photoString = url,
+                        title = title,
+                        artistName = artistName,
+                        albumCover = albumCover,
+                        newShareMusicPlayerViewModel = newShareMusicPlayerViewModel
+                    )
+                }
             }
 
             navigation(
@@ -279,53 +347,6 @@ fun MoodSicApp(
 
             composable(settingsRoute){
                 SettingsScreen()
-            }
-
-            composable(seeMoodRoute){ backStackEntry ->
-
-                val seeMoodEntry = remember(backStackEntry) {
-                    navController.getBackStackEntry(seeMoodRoute)
-                }
-
-                val newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel = viewModel(
-                    viewModelStoreOwner = seeMoodEntry,
-                    factory = viewModelFactory {
-                        initializer {
-                            NewShareMusicPlayerViewModel(
-                                context = context.applicationContext
-                            )
-                        }
-                    }
-                )
-
-                var url = ""
-
-                if (homeScreenViewModel.musicShown?.photo_url != null) {
-                    url = SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
-                        homeScreenViewModel.musicShown!!.photo_url
-                    )
-                }
-
-                var title = "None Title"
-                var artistName = "None Name"
-                var albumCover = ""
-
-                if (homeScreenViewModel.musicShown != null){
-                    title = homeScreenViewModel.musicShown!!.track_title
-                    artistName = homeScreenViewModel.musicShown!!.artist_name
-
-                    if (homeScreenViewModel.musicShown!!.album_cover_url != null){
-                        albumCover = homeScreenViewModel.musicShown!!.album_cover_url.toString()
-                    }
-                }
-
-                SeeMoodScreen(
-                    photoString = url,
-                    title = title,
-                    artistName = artistName,
-                    albumCover = albumCover,
-                    newShareMusicPlayerViewModel = newShareMusicPlayerViewModel
-                )
             }
 
             composable(registerRoute){
