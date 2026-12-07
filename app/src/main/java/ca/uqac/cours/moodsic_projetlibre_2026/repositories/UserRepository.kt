@@ -1,5 +1,6 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.repositories
 
+import android.util.Log
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.UserDto
 import io.github.jan.supabase.postgrest.from
@@ -28,5 +29,15 @@ class UserRepository {
                 filter { eq("id", user.id) }
             }.decodeSingle<UserDto>()
         }
+    }
+    suspend fun incrementCreatedMood(userId: String) {
+        val user = getUser(userId)
+        if (user == null) {
+            Log.e("UserRepo", "getUser a renvoyé null pour $userId (RLS SELECT ? ligne absente ?)")
+            return
+        }
+        val updated = user.copy(nb_created_mood = (user.nb_created_mood ?: 0) + 1)
+        Log.d("UserRepo", "Update vers ${updated.nb_created_mood}")
+        updateUser(updated)
     }
 }
