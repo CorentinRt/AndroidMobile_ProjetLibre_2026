@@ -33,20 +33,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ca.uqac.cours.moodsic_projetlibre_2026.R
 import ca.uqac.cours.moodsic_projetlibre_2026.components.ScaffoldApp
+import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.UserInfoViewModel
 import coil.compose.AsyncImage
 
 @Composable
 fun UserInfosScreen(
     modifier: Modifier = Modifier,
-    userName: String = "UserName",
+    vm : UserInfoViewModel ,
     userPhotoUri: Uri? = null
 ){
     UserInfosContent(
         modifier = modifier,
-        userName = userName,
-        userPhotoUri = userPhotoUri,
-        moodCreatedCount = 0, // TODO : change this by the actual number of mood created by this user
-        accountCreatedDate = "28/11/2038" // TODO : change this by the actual date of creation
+        vm = vm
     )
 }
 
@@ -63,10 +61,7 @@ fun UserInfosScreenPreview(){
 @Composable
 fun UserInfosContent(
     modifier: Modifier = Modifier,
-    userName: String = "UserName",
-    userPhotoUri: Uri? = null,
-    moodCreatedCount: Int = 0,
-    accountCreatedDate: String = "28/11/2038"
+    vm : UserInfoViewModel = UserInfoViewModel()
 ){
     Column(
         modifier = modifier
@@ -77,16 +72,17 @@ fun UserInfosContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1.5f),
-            userName = userName,
-            userPhotoUri = userPhotoUri
+            userName = vm.user?.pseudo ?: "pseudo",
+            userPhotoUri = vm.userPhotoUri
+
         )
 
         UserStats(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            moodCreatedCount = moodCreatedCount,
-            accountCreatedDate = accountCreatedDate
+            moodCreatedCount = vm.user?.nb_created_mood,
+            accountCreatedDate = vm.user?.created_at
         )
     }
 }
@@ -165,8 +161,8 @@ fun UserMainBanner(
 @Composable
 fun UserStats(
     modifier: Modifier = Modifier,
-    moodCreatedCount: Int = 0,
-    accountCreatedDate: String = "28/11/2038"
+    moodCreatedCount: Long? = 0,
+    accountCreatedDate: String? = "28/11/2038"
 ){
     LazyColumn(
         modifier = modifier.padding(top = 8.dp)
@@ -203,7 +199,7 @@ fun UserStats(
 @Composable
 fun UserStatSingle(
     modifier: Modifier = Modifier,
-    stat: String = "0",
+    stat: String? = "0",
     statName: String = "Placeholder"
 ){
     Card(
@@ -230,7 +226,7 @@ fun UserStatSingle(
             )
 
             Text(
-                text = stat,
+                text = stat ?: "0",
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,

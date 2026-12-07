@@ -37,6 +37,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.NewShareGlobalViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.NewShareMusicPlayerViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.RegisterViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.UploadMoodViewModel
+import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.UserInfoViewModel
 import io.github.jan.supabase.storage.storage
 
 @Preview(showBackground = true)
@@ -354,7 +355,9 @@ fun MoodSicApp(
             }
 
             composable(userInfosRoute){
-                UserInfosScreen()
+                val userInfoViewModel: UserInfoViewModel = viewModel()
+
+                UserInfosScreen(vm = userInfoViewModel)
             }
 
             composable(settingsRoute){
