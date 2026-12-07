@@ -67,7 +67,6 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
 
     var isShowingAMusic :Boolean by mutableStateOf(false)
     var musicShown by mutableStateOf<MoodDto?>(null)
-    var isPlaying : Boolean by mutableStateOf(false)
 
 
     private var musicPlayer: MediaPlayer? = null
@@ -152,40 +151,6 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
     //Le prob c'est que les liens preview periment après 24h, donc faut reformer une url
     //à partir de celle qu'on avait et clairement aps les connaissances pour faire ça là
     //Je reviens clean ça ensuite mais là, je dois dormir et au moins ça marche pour les test de demain ^^'
-
-    private suspend fun fetchFreshPreview(trackId: Long): String? = withContext(Dispatchers.IO) {
-        try {
-            val json = URL("https://api.deezer.com/track/$trackId").readText()
-            JSONObject(json).optString("preview").takeIf { it.isNotBlank() }
-        } catch (e: Exception) {
-            Log.e("MUSIC", "échec Deezer : $e")
-            null
-        }
-    }
-
-    fun playMusic() {
-        val trackId = musicShown?.track_id ?: return
-        viewModelScope.launch {
-            val url = fetchFreshPreview(trackId) ?: return@launch
-
-            musicPlayer?.release()
-            musicPlayer = MediaPlayer().apply {
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .build()
-                )
-                setOnPreparedListener { it.start() }
-                setOnErrorListener { _, what, extra ->
-                    Log.e("MUSIC", "erreur MediaPlayer what=$what extra=$extra")
-                    true
-                }
-                setDataSource(url)
-                prepareAsync()
-            }
-        }
-    }
 
     fun GetScreenPositionWithWorldPosition(position : Position, cameraState : CameraState) : DpOffset? {
         return cameraState.projection?.screenLocationFromPosition(Position(longitude = position.longitude, latitude = position.latitude))

@@ -17,6 +17,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -42,26 +43,20 @@ fun SeeMoodScreen(
     userPhotoString: String? = null,
     newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel
 ) {
-    if (previewUrl != null){
-        newShareMusicPlayerViewModel.loadTrack(previewUrl)
-        newShareMusicPlayerViewModel.play()
-    }
-
     SeeMoodContent(
         modifier = modifier,
+        isPlaying = newShareMusicPlayerViewModel.isPlaying,
         artistName = artistName,
         title = title,
-        previewUrl = previewUrl,
         albumCover = albumCover,
         photoString = photoString,
         userName = userName,
         userPhotoString = userPhotoString,
         onTogglePlayTrack = {
-            if (previewUrl != null){
-                if (newShareMusicPlayerViewModel.isPlaying){
+            if (!previewUrl.isNullOrBlank()) {
+                if (newShareMusicPlayerViewModel.isPlaying) {
                     newShareMusicPlayerViewModel.pause()
-                }
-                else{
+                } else {
                     newShareMusicPlayerViewModel.play()
                 }
             }
@@ -87,7 +82,6 @@ fun SeeMoodContent(
     onTogglePlayTrack: () -> Unit = {},
     artistName: String = "None Name",
     title: String = "None Track",
-    previewUrl: String? = null,
     albumCover: String = "",
     photoString: String? = null,
     userName: String = "UserName",

@@ -54,6 +54,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.R
 import ca.uqac.cours.moodsic_projetlibre_2026.components.SkeletonBox
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.HomeScreenViewModel
+import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.NewShareMusicPlayerViewModel
 import coil.compose.SubcomposeAsyncImage
 import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.flow.debounce
@@ -72,8 +73,17 @@ import org.maplibre.spatialk.geojson.Position
 
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
-    HomeScreenContent(modifier = modifier, vm , onGoToSeeMoodClicked )
+fun HomeScreen(
+    modifier: Modifier = Modifier,
+    vm: HomeScreenViewModel,
+    musicPlayerViewModel : NewShareMusicPlayerViewModel,
+    onGoToSeeMoodClicked :() -> Unit
+) {
+    HomeScreenContent(
+        modifier = modifier,
+        vm ,
+        musicPlayerViewModel = musicPlayerViewModel,
+        onGoToSeeMoodClicked )
 }
 
 /*
@@ -87,12 +97,21 @@ fun HomeScreenPreview(){
 */
 
 @Composable
-fun HomeScreenContent(modifier: Modifier = Modifier, vm: HomeScreenViewModel,onGoToSeeMoodClicked :() -> Unit ) {
-    MapScreen(vm, onGoToSeeMoodClicked  )
+fun HomeScreenContent(
+    modifier: Modifier = Modifier,
+    vm: HomeScreenViewModel,
+    musicPlayerViewModel : NewShareMusicPlayerViewModel,
+    onGoToSeeMoodClicked :() -> Unit
+) {
+    MapScreen(vm, musicPlayerViewModel = musicPlayerViewModel, onGoToSeeMoodClicked  )
 }
 
 @Composable
-fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
+fun MapScreen(
+    vm: HomeScreenViewModel,
+    musicPlayerViewModel : NewShareMusicPlayerViewModel,
+    onGoToSeeMoodClicked :() -> Unit
+) {
     val cameraState = rememberCameraState(
         firstPosition = CameraPosition(
             target = Position(
@@ -239,12 +258,34 @@ fun MapScreen(vm: HomeScreenViewModel, onGoToSeeMoodClicked :() -> Unit) {
                     title = vm.musicShown?.track_title ?: stringResource(R.string.NoMusic),
                     artistName = vm.musicShown?.artist_name ?: stringResource(R.string.NoMusic),
                     albumCover = vm.musicShown?.album_cover_url ?: "",
-                    isPlaying = vm.isPlaying,
+                    isPlaying = musicPlayerViewModel.isPlaying,
                     onTogglePlayTrack = {
-                        vm.isPlaying = true
-                        vm.playMusic()
+                        val music = vm.musicShown ?: return@SimpleTrackPrevisualisation
+
+                        val previewUrl = music.preview_url
+
+                        if (previewUrl == null)
+                            return@SimpleTrackPrevisualisation
+
+                        if (musicPlayerViewModel.currentTrackPreviewUrl != previewUrl) {
+                            musicPlayerViewModel.fetchUrlAndLoadAndPlay(music.track_id)
+                        } else {
+                            if (musicPlayerViewModel.isPlaying) {
+                                musicPlayerViewModel.pause()
+                            } else {
+                                musicPlayerViewModel.play()
+                            }
+                        }
                     },
-                    onClickTrackPrevisualisation = onGoToSeeMoodClicked
+                    onClickTrackPrevisualisation = {
+                        val music = vm.musicShown ?: return@SimpleTrackPrevisualisation
+
+                        if (!musicPlayerViewModel.isPlaying){
+                            musicPlayerViewModel.fetchUrlAndLoadAndPlay(music.track_id)
+                        }
+
+                        onGoToSeeMoodClicked()
+                    }
                 )
 
                 if (vm.musicShown?.photo_url != null) {

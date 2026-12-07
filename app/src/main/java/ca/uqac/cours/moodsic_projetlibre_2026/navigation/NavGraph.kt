@@ -80,11 +80,18 @@ fun MoodSicApp(
             }
         },
         onGoToNewShareClicked = {
-            navController.navigate(newShareRouteSubGraph)
+            navController.navigate(newShareRouteSubGraph){
+                popUpTo(homeAndSeeMoodRouteSubGraph){
+                    inclusive = true
+                }
+            }
         },
         onGoToUserInfosClicked = {
             navController.navigate(userInfosRoute){
                 popUpTo(newShareRouteSubGraph){
+                    inclusive = true
+                }
+                popUpTo(homeAndSeeMoodRouteSubGraph){
                     inclusive = true
                 }
             }
@@ -92,6 +99,9 @@ fun MoodSicApp(
         onGoToSettingsClicked = {
             navController.navigate(settingsRoute){
                 popUpTo(newShareRouteSubGraph){
+                    inclusive = true
+                }
+                popUpTo(homeAndSeeMoodRouteSubGraph){
                     inclusive = true
                 }
             }
@@ -144,12 +154,12 @@ fun MoodSicApp(
                 startDestination = homeRoute
             ){
                 composable(homeRoute){ backStackEntry ->
-                    val shareGraphEntry = remember(backStackEntry) {
+                    val homeGraphEntry = remember(backStackEntry) {
                         navController.getBackStackEntry(homeAndSeeMoodRouteSubGraph)
                     }
 
                     val musicPlayerViewModel: NewShareMusicPlayerViewModel = viewModel(
-                        viewModelStoreOwner = shareGraphEntry,
+                        viewModelStoreOwner = homeGraphEntry,
                         factory = viewModelFactory {
                             initializer {
                                 NewShareMusicPlayerViewModel(
@@ -162,6 +172,7 @@ fun MoodSicApp(
                     HomeScreen(
                         modifier,
                         homeScreenViewModel,
+                        musicPlayerViewModel,
                         onGoToSeeMoodClicked = {
                             navController.navigate(seeMoodRoute)
                         }
@@ -170,12 +181,12 @@ fun MoodSicApp(
 
                 composable(seeMoodRoute){ backStackEntry ->
 
-                    val seeMoodEntry = remember(backStackEntry) {
-                        navController.getBackStackEntry(seeMoodRoute)
+                    val homeGraphEntry = remember(backStackEntry) {
+                        navController.getBackStackEntry(homeAndSeeMoodRouteSubGraph)
                     }
 
-                    val newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel = viewModel(
-                        viewModelStoreOwner = seeMoodEntry,
+                    val musicPlayerViewModel: NewShareMusicPlayerViewModel = viewModel(
+                        viewModelStoreOwner = homeGraphEntry,
                         factory = viewModelFactory {
                             initializer {
                                 NewShareMusicPlayerViewModel(
@@ -211,7 +222,8 @@ fun MoodSicApp(
                         title = title,
                         artistName = artistName,
                         albumCover = albumCover,
-                        newShareMusicPlayerViewModel = newShareMusicPlayerViewModel
+                        previewUrl = homeScreenViewModel.musicShown?.preview_url,
+                        newShareMusicPlayerViewModel = musicPlayerViewModel
                     )
                 }
             }
