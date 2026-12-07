@@ -20,12 +20,27 @@ class UserInfoViewModel : ViewModel() {
 
     val userId : String? by mutableStateOf( SupabaseClientProvider.client.auth.currentUserOrNull()?.id)
     var user : UserDto? by mutableStateOf(null)
-    
+
     var userPhotoUri : Uri? = null
     init {
         viewModelScope.launch{
             user = userRepository.getUser(userId)
             userPhotoUri = user?.profil_picture_url?.takeIf { it.isNotBlank() }?.toUri()
+        }
+    }
+
+    var isModifyingPseudo : Boolean by mutableStateOf(false)
+    var pseudoTyped : String by mutableStateOf("")
+
+    fun OnConfirm(pseudoTyped : String? ){
+        if (pseudoTyped != null && user != null){
+            var newUser = user!!.copy()
+            newUser?.pseudo = pseudoTyped
+            viewModelScope.launch {
+                userRepository.updateUser(newUser)
+                user = userRepository.getUser(userId)
+                isModifyingPseudo = false
+            }
         }
     }
 }

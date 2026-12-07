@@ -26,6 +26,8 @@
     // User Infos Screen
     <string name="user_infos_screen_stats_account_creation">Member since</string>
     <string name="user_infos_screen_stats_mood_count">Moods created</string>
+    <string name="validate">Confirm</string>
+    <string name="cancel">Cancel</string>
 
 
     //Register Screen

@@ -13,12 +13,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ca.uqac.cours.moodsic_projetlibre_2026.R
 import ca.uqac.cours.moodsic_projetlibre_2026.components.ScaffoldApp
+import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.HomeScreenViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.UserInfoViewModel
 import coil.compose.AsyncImage
 
@@ -42,10 +51,17 @@ fun UserInfosScreen(
     vm : UserInfoViewModel ,
     userPhotoUri: Uri? = null
 ){
-    UserInfosContent(
-        modifier = modifier,
-        vm = vm
-    )
+    Box{
+        UserInfosContent(
+            modifier = modifier,
+            vm = vm
+        )
+        if (vm.isModifyingPseudo){
+            EditPseudoDialog(vm = vm,
+                onDismiss = {vm.isModifyingPseudo = false} ,
+                onConfirm = {typed -> vm.OnConfirm(typed)})
+        }
+    }
 }
 
 @Preview(showBackground = true)
@@ -73,7 +89,8 @@ fun UserInfosContent(
                 .fillMaxWidth()
                 .weight(1.5f),
             userName = vm.user?.pseudo ?: "pseudo",
-            userPhotoUri = vm.userPhotoUri
+            userPhotoUri = vm.userPhotoUri,
+            vm = vm
 
         )
 
@@ -92,7 +109,8 @@ fun UserInfosContent(
 fun UserMainBanner(
     modifier: Modifier = Modifier,
     userName: String = "UserName",
-    userPhotoUri: Uri? = null
+    userPhotoUri: Uri? = null,
+    vm : UserInfoViewModel = UserInfoViewModel()
 ){
     Card(
         modifier = modifier
@@ -143,14 +161,24 @@ fun UserMainBanner(
                     modifier = Modifier.weight(1f),
                     contentAlignment = Alignment.Center
                 ){
-                    Text(
-                        text = userName,
-                        fontSize = 36.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    Row(){
+                        Text(
+                            text = userName,
+                            fontSize = 36.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.width(10f.dp))
+                        Button(
+                            onClick = {vm.isModifyingPseudo = true }
+                        ){
+                            Icon(imageVector = Icons.Default.Edit,
+                                contentDescription = "Modifier le pseudo"
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -235,4 +263,27 @@ fun UserStatSingle(
             )
         }
     }
+}
+
+
+
+@Composable
+fun EditPseudoDialog(
+    vm : UserInfoViewModel,
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit
+) {
+
+    AlertDialog(onDismissRequest = onDismiss, title = { Text("Modifier le pseudo") },
+        text = {
+            OutlinedTextField(
+                value = vm.pseudoTyped,
+                onValueChange = { vm.pseudoTyped = it },
+                label = { Text("Pseudo") },
+                singleLine = true
+            ) },
+        confirmButton = { TextButton(onClick = { onConfirm(vm.pseudoTyped.trim()) }, enabled = vm.pseudoTyped.isNotBlank()) { Text(stringResource(R.string.validate)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        }
+    )
 }

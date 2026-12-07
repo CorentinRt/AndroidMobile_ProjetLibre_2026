@@ -25,6 +25,8 @@
     // User Infos Screen
     <string name="user_infos_screen_stats_account_creation">Membre depuis</string>
     <string name="user_infos_screen_stats_mood_count">Moods créés</string>
+    <string name="validate">Valider</string>
+    <string name="cancel">Annuler</string>
 
     //Register Screen
     <string name="password">Mot de passe</string>
@@ -38,5 +40,6 @@
     <string name="artist">Artiste</string>
     <string name="album_cover">Couverture d\'album</string>
     <string name="NoMusic">Musique indisponible</string>
+
 
 </resources>

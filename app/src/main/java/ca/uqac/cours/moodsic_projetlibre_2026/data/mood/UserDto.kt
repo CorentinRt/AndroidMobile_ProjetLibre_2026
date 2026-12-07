@@ -5,9 +5,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class UserDto(
     val id : String? = null,
-    val pseudo : String = "",
+    var pseudo : String = "",
     val nb_created_mood : Long? = 0,
     val created_at: String? = null,
     val profil_picture_url : String? = "",
 
-)
+    )
