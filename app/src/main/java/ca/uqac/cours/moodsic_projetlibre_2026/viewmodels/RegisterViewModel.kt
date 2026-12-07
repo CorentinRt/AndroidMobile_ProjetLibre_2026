@@ -121,4 +121,11 @@ class RegisterViewModel : ViewModel() {
             }
         }
     }
+
+/*
+    fun createUser(){
+        SupabaseClientProvider.client.auth.get
+    }
+*/
+
 }

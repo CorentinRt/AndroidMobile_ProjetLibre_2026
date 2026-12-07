@@ -1,11 +1,10 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.viewmodels
 
-import android.app.Application
-import android.content.Context
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Application
+import android.content.Context
 import android.content.pm.PackageManager
-import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Looper
 import android.util.Log
@@ -14,30 +13,24 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.DpOffset
 import androidx.core.content.ContextCompat
-import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import ca.uqac.cours.moodsic_projetlibre_2026.Datastore.positionDS
 import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodDto
+import ca.uqac.cours.moodsic_projetlibre_2026.datastores.positionDS
 import ca.uqac.cours.moodsic_projetlibre_2026.repositories.MoodRepository
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.json.JSONObject
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraState
 import org.maplibre.compose.util.ClickResult
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.Position
-import java.net.URL
 
 class HomeScreenViewModel(application: Application) : AndroidViewModel(application) {
 
