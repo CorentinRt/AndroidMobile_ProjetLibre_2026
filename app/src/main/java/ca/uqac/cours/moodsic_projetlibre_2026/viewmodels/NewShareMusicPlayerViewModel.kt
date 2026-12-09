@@ -31,6 +31,9 @@ class NewShareMusicPlayerViewModel(context: Context): ViewModel() {
     var isPlaying by mutableStateOf(false)
         private set
 
+    var isFetchingTrack by mutableStateOf(false)
+        private set
+
     var currentTrackPreviewUrl: String? = null
 
     private val listener = object : Player.Listener {
@@ -72,7 +75,10 @@ class NewShareMusicPlayerViewModel(context: Context): ViewModel() {
     private suspend fun fetchFreshPreview(trackId: Long): String? = withContext(Dispatchers.IO) {
         try {
             val json = URL("https://api.deezer.com/track/$trackId").readText()
-            JSONObject(json).optString("preview").takeIf { it.isNotBlank() }
+            JSONObject(json).optString("preview").takeIf {
+                it.isNotBlank()
+            }
+
         } catch (e: Exception) {
             Log.e("MUSIC", "échec Deezer : $e")
             null
@@ -84,8 +90,15 @@ class NewShareMusicPlayerViewModel(context: Context): ViewModel() {
             return
 
         viewModelScope.launch {
+            isFetchingTrack = true
+
             val url = fetchFreshPreview(trackId)
-                ?: return@launch
+
+            isFetchingTrack = false
+
+            if (url == null){
+                return@launch
+            }
 
             loadTrack(url)
             play()

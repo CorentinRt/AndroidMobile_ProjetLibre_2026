@@ -8,16 +8,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -37,12 +41,17 @@ fun SeeMoodScreen(
     artistName: String = "None Name",
     title: String = "None Track",
     previewUrl: String? = null,
+    track_id: Long? = null,
     albumCover: String = "",
     photoString: String? = null,
     userName: String = "UserName",
     userPhotoString: String? = null,
     newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel
 ) {
+    LaunchedEffect(track_id) {
+        newShareMusicPlayerViewModel.fetchUrlAndLoadAndPlay(track_id)
+    }
+
     SeeMoodContent(
         modifier = modifier,
         isPlaying = newShareMusicPlayerViewModel.isPlaying,
@@ -60,7 +69,8 @@ fun SeeMoodScreen(
                     newShareMusicPlayerViewModel.play()
                 }
             }
-        }
+        },
+        isFetchingTrack = newShareMusicPlayerViewModel.isFetchingTrack
     )
 }
 
@@ -85,52 +95,72 @@ fun SeeMoodContent(
     albumCover: String = "",
     photoString: String? = null,
     userName: String = "UserName",
-    userPhotoString: String? = null
+    userPhotoString: String? = null,
+    isFetchingTrack: Boolean = false
 ){
-    Column(
-        modifier = modifier
-    ){
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            )
+    if (isFetchingTrack){
+        Column(
+            modifier = modifier
+                .fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ){
-            UserBanner(
+            CircularProgressIndicator(
+                modifier = Modifier
+                    .fillMaxWidth(0.9f)
+                    .aspectRatio(1f),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant
+            )
+        }
+    }
+    else {
+
+        Column(
+            modifier = modifier
+        ) {
+            Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(60.dp),
-                userPhotoUri = if (userPhotoString != null) userPhotoString.toUri() else null,
-                userName = userName
-            )
-
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ){
-                PhotoTakenPrevisualisation(
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                )
+            ) {
+                UserBanner(
                     modifier = Modifier
-                        .fillMaxHeight(),
-                    photoUri = if (photoString != null ) photoString.toUri() else null
+                        .fillMaxWidth()
+                        .height(60.dp),
+                    userPhotoUri = if (userPhotoString != null) userPhotoString.toUri() else null,
+                    userName = userName
+                )
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    PhotoTakenPrevisualisation(
+                        modifier = Modifier
+                            .fillMaxHeight(),
+                        photoUri = if (photoString != null) photoString.toUri() else null
+                    )
+                }
+
+                SimpleTrackPrevisualisation(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp)
+                        .padding(top = 8.dp),
+                    isPlaying = isPlaying,
+                    onTogglePlayTrack = onTogglePlayTrack,
+                    title = title,
+                    artistName = artistName,
+                    albumCover = albumCover
                 )
             }
-
-            SimpleTrackPrevisualisation(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(120.dp)
-                    .padding(top = 8.dp),
-                isPlaying = isPlaying,
-                onTogglePlayTrack = onTogglePlayTrack,
-                title = title,
-                artistName = artistName,
-                albumCover = albumCover
-            )
         }
     }
 }

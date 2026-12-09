@@ -60,14 +60,13 @@ import org.maplibre.spatialk.geojson.Position
 fun HomeScreen(
     modifier: Modifier = Modifier,
     vm: HomeScreenViewModel,
-    musicPlayerViewModel : NewShareMusicPlayerViewModel,
     onGoToSeeMoodClicked :() -> Unit
 ) {
     HomeScreenContent(
         modifier = modifier,
-        vm ,
-        musicPlayerViewModel = musicPlayerViewModel,
-        onGoToSeeMoodClicked )
+        vm,
+        onGoToSeeMoodClicked = onGoToSeeMoodClicked
+    )
 }
 
 /*
@@ -84,16 +83,14 @@ fun HomeScreenPreview(){
 fun HomeScreenContent(
     modifier: Modifier = Modifier,
     vm: HomeScreenViewModel,
-    musicPlayerViewModel : NewShareMusicPlayerViewModel,
     onGoToSeeMoodClicked :() -> Unit
 ) {
-    MapScreen(vm, musicPlayerViewModel = musicPlayerViewModel, onGoToSeeMoodClicked  )
+    MapScreen(vm, onGoToSeeMoodClicked  )
 }
 
 @Composable
 fun MapScreen(
     vm: HomeScreenViewModel,
-    musicPlayerViewModel : NewShareMusicPlayerViewModel,
     onGoToSeeMoodClicked :() -> Unit
 ) {
     val cameraState = rememberCameraState(
@@ -242,32 +239,11 @@ fun MapScreen(
                     title = vm.musicShown?.track_title ?: stringResource(R.string.NoMusic),
                     artistName = vm.musicShown?.artist_name ?: stringResource(R.string.NoMusic),
                     albumCover = vm.musicShown?.album_cover_url ?: "",
-                    isPlaying = musicPlayerViewModel.isPlaying,
+                    isPlaying = false,
                     onTogglePlayTrack = {
-                        val music = vm.musicShown ?: return@SimpleTrackPrevisualisation
-
-                        val previewUrl = music.preview_url
-
-                        if (previewUrl == null)
-                            return@SimpleTrackPrevisualisation
-
-                        if (musicPlayerViewModel.currentTrackPreviewUrl != previewUrl) {
-                            musicPlayerViewModel.fetchUrlAndLoadAndPlay(music.track_id)
-                        } else {
-                            if (musicPlayerViewModel.isPlaying) {
-                                musicPlayerViewModel.pause()
-                            } else {
-                                musicPlayerViewModel.play()
-                            }
-                        }
+                        onGoToSeeMoodClicked()
                     },
                     onClickTrackPrevisualisation = {
-                        val music = vm.musicShown ?: return@SimpleTrackPrevisualisation
-
-                        if (!musicPlayerViewModel.isPlaying){
-                            musicPlayerViewModel.fetchUrlAndLoadAndPlay(music.track_id)
-                        }
-
                         onGoToSeeMoodClicked()
                     }
                 )
