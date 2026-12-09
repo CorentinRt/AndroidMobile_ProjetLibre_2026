@@ -3,6 +3,7 @@ package ca.uqac.cours.moodsic_projetlibre_2026.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +46,11 @@ fun TopBarApp(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceAround
     ) {
+        Spacer(Modifier
+            .weight(3f)
+            .padding(end = 36.dp))
+        // Btn removed cause it caused too much confusion during tests
+        /*
         CustomAppButton(
             modifier = Modifier.weight(3f)
                 .padding(end = 36.dp),
@@ -59,6 +65,7 @@ fun TopBarApp(
                 tint = MaterialTheme.colorScheme.onBackground
             )
         }
+        */
 
         Icon(
             modifier = Modifier
