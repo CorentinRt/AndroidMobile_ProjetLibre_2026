@@ -32,10 +32,10 @@ fun SkeletonBox(
 
     val translateX by transition.animateFloat(
         initialValue = -300f,
-        targetValue = 1000f,
+        targetValue = 300f,
         animationSpec = infiniteRepeatable(
             animation = tween(
-                durationMillis = 1200,
+                durationMillis = 1000,
                 easing = LinearEasing
             ),
             repeatMode = RepeatMode.Restart
@@ -46,7 +46,7 @@ fun SkeletonBox(
     val brush = Brush.linearGradient(
         colors = listOf(
             MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.9f),
-            MaterialTheme.colorScheme.secondary.copy(alpha = 0.35f),
+            MaterialTheme.colorScheme.secondary.copy(alpha = 0.85f),
             MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.9f)
         ),
         start = Offset(translateX, 0f),

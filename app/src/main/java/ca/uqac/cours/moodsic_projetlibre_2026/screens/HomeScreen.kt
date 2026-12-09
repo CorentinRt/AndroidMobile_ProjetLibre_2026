@@ -8,13 +8,17 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import ca.uqac.cours.moodsic_projetlibre_2026.R
 import ca.uqac.cours.moodsic_projetlibre_2026.components.SkeletonBox
 import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
@@ -248,11 +253,10 @@ fun MapScreen(
                     }
                 )
 
-                if (vm.musicShown?.photo_url != null) {
-                    vm.PictureUrl =
-                        SupabaseClientProvider.client.storage.from("mood-photos").publicUrl(
-                            vm.musicShown!!.photo_url
-                        )
+                LaunchedEffect(vm.musicShown?.photo_url) {
+                    vm.musicShown?.photo_url?.let { url ->
+                        vm.stockPictureUrl(url)
+                    }
                 }
             }
         }
@@ -271,20 +275,59 @@ fun MapBubble(position: DpOffset, vm : HomeScreenViewModel) {
         )
     ) {
         Box(
-            Modifier.background(
+            Modifier
+                .background(
                 MaterialTheme.colorScheme.surface,
-                RoundedCornerShape(12.dp)).padding(8.dp)
+                RoundedCornerShape(12.dp)
+                )
+                .padding(8.dp)
         ) {
-            SubcomposeAsyncImage(
-                model = vm.PictureUrl,
-                contentDescription = null,
-                modifier = Modifier.size(120.dp)  .padding(horizontal = 4.dp, vertical = 3.dp),
-                contentScale = ContentScale.Crop,
-                loading = { SkeletonBox(modifier = Modifier.fillMaxSize()) },
-                error = { Image(painter = painterResource(R.drawable.placeholder), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) },
-                onError = { Log.e("IMG", "erreur Coil : ${it.result.throwable}") },
-                onSuccess = { Log.d("IMG", "image chargée") }
-            )
+            when {
+                vm.isStockingPictureUrl -> {
+                    SkeletonBox(
+                        modifier = Modifier
+                            .width(96.dp)
+                            .height(120.dp)
+                    )
+                }
+
+                vm.PictureUrl.isNotBlank() -> {
+                    SubcomposeAsyncImage(
+                        model = vm.PictureUrl,
+                        contentDescription = "Photo du mood",
+                        modifier = Modifier
+                            .width(96.dp)
+                            .height(120.dp),
+                        contentScale = ContentScale.Crop,
+
+                        loading = {
+                            SkeletonBox(
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        },
+
+                        error = {
+                            Image(
+                                painter = painterResource(R.drawable.placeholder),
+                                contentDescription = null,
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop
+                            )
+                        },
+
+                        onError = {
+                            Log.e(
+                                "IMG",
+                                "Erreur Coil : ${it.result.throwable}"
+                            )
+                        },
+
+                        onSuccess = {
+                            Log.d("IMG", "Photo chargée !")
+                        }
+                    )
+                }
+            }
         }
     }
 }

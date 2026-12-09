@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodDto
 import ca.uqac.cours.moodsic_projetlibre_2026.datastores.positionDS
 import ca.uqac.cours.moodsic_projetlibre_2026.repositories.MoodRepository
@@ -23,6 +24,7 @@ import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
+import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -61,8 +63,7 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
     var isShowingAMusic :Boolean by mutableStateOf(false)
     var musicShown by mutableStateOf<MoodDto?>(null)
 
-
-    private var musicPlayer: MediaPlayer? = null
+    var isStockingPictureUrl by mutableStateOf(false)
 
     //Recup position avant première rep du GPS
     init {
@@ -73,6 +74,28 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
                         userPosition = Position(longitude = lon, latitude = lat)
                     }
                 }
+            }
+        }
+    }
+
+    fun stockPictureUrl(url: String) {
+        viewModelScope.launch {
+            isStockingPictureUrl = true
+
+            try {
+                PictureUrl = SupabaseClientProvider.client
+                    .storage
+                    .from("mood-photos")
+                    .publicUrl(url)
+
+                Log.d("Stock Picture Url", "URL générée : $PictureUrl")
+            }
+            catch (e: Exception) {
+                Log.e("Stock Picture Url", "Error : ", e)
+                PictureUrl = ""
+            }
+            finally {
+                isStockingPictureUrl = false
             }
         }
     }
