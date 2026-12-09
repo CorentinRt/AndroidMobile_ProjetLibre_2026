@@ -9,6 +9,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
@@ -51,23 +52,45 @@ private val DarkColorScheme = darkColorScheme(
     onTertiaryContainer = TextWhite
 )
 
-/*
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    // Main Colors
+    primary = LightHotRose,
+    onPrimary = TextWhite,
+
+    // Secondary Colors
+    secondary = LightWinePlum,
+    onSecondary = TextWhite,
+
+    // Tertiary Colors
+    tertiary = LightVintageGrape,
+    onTertiary = LightText,
+
+    // Backgrounds
+    background = LightPrussianBlue,
+    onBackground = LightText,
+
+    // Surfaces
+    surface = LightSpaceIndigo,
+    onSurface = LightText,
+
+    // Secondary Surfaces
+    surfaceVariant = LightVintageGrape,
+    onSurfaceVariant = LightTextGrey,
+
+    // Borders
+    outline = LightOutline,
+
+    // Containers
+    primaryContainer = Color(0xFFF2D5E3),
+    onPrimaryContainer = Color(0xFF571333),
+
+    secondaryContainer = Color(0xFFE5D6DC),
+    onSecondaryContainer = Color(0xFF432A35),
+
+    tertiaryContainer = Color(0xFFE1D8E5),
+    onTertiaryContainer = Color(0xFF392D40)
 )
-*/
 
 @Composable
 fun Moodsic_ProjetLibre_2026Theme(
@@ -76,7 +99,6 @@ fun Moodsic_ProjetLibre_2026Theme(
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    /*
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
@@ -86,10 +108,9 @@ fun Moodsic_ProjetLibre_2026Theme(
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
-    */
 
     MaterialTheme(
-        colorScheme = DarkColorScheme,
+        colorScheme = colorScheme,
         typography = Typography,
         content = content
     )
