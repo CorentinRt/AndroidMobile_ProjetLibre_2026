@@ -194,7 +194,7 @@ fun NewShareConfirmContent(
 
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, widthDp = 400, heightDp = 100)
 @Composable
 fun SimpleTrackPrevisualisation(
     modifier: Modifier = Modifier,
@@ -202,6 +202,7 @@ fun SimpleTrackPrevisualisation(
     artistName: String = "None Name",
     albumCover: String = "",
     isPlaying: Boolean = true,
+    isSelected: Boolean = false,
     onTogglePlayTrack: () -> Unit = {},
     onClickTrackPrevisualisation: () -> Unit = {}
 ){
@@ -212,7 +213,10 @@ fun SimpleTrackPrevisualisation(
             onClickTrackPrevisualisation()
         },
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = if (isSelected)
+                MaterialTheme.colorScheme.surfaceVariant
+            else
+                MaterialTheme.colorScheme.surface
         )
     ){
         Row(
@@ -320,6 +324,7 @@ fun TrackPrevisualisation(
     modifier: Modifier = Modifier,
     track: DeezerTrack? = null,
     isPlaying: Boolean = true,
+    isSelected: Boolean = false,
     onTogglePlayTrack: () -> Unit = {},
     onClickTrackPrevisualisation: (DeezerTrack) -> Unit = {}
 ){
@@ -336,6 +341,7 @@ fun TrackPrevisualisation(
     SimpleTrackPrevisualisation(
         modifier = modifier,
         isPlaying = isPlaying,
+        isSelected = isSelected,
         onTogglePlayTrack = onTogglePlayTrack,
         onClickTrackPrevisualisation = {
             if (track != null){

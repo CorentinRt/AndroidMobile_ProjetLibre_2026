@@ -75,7 +75,7 @@ fun MoodSicApp(
             if (currentRoute != null) currentRoute else homeRoute,
         onGoToHomeClicked = {
             navController.navigate(homeAndSeeMoodRouteSubGraph){
-                popUpTo(newShareChooseMusicRoute){
+                popUpTo(newShareRouteSubGraph){
                     inclusive = true
                 }
                 popUpTo(seeMoodRoute){
@@ -85,7 +85,7 @@ fun MoodSicApp(
         },
         onGoToNewShareClicked = {
             navController.navigate(newShareRouteSubGraph){
-                popUpTo(newShareChooseMusicRoute){
+                popUpTo(newShareRouteSubGraph){
                     inclusive = true
                 }
                 popUpTo(seeMoodRoute){
@@ -95,7 +95,7 @@ fun MoodSicApp(
         },
         onGoToUserInfosClicked = {
             navController.navigate(userInfosRoute){
-                popUpTo(newShareChooseMusicRoute){
+                popUpTo(newShareRouteSubGraph){
                     inclusive = true
                 }
                 popUpTo(seeMoodRoute){
@@ -105,7 +105,7 @@ fun MoodSicApp(
         },
         onGoToSettingsClicked = {
             navController.navigate(settingsRoute){
-                popUpTo(newShareChooseMusicRoute){
+                popUpTo(newShareRouteSubGraph){
                     inclusive = true
                 }
                 popUpTo(seeMoodRoute){
@@ -301,7 +301,7 @@ fun MoodSicApp(
                     ) {
                         if (isUploaded) {
                             navController.navigate(homeRoute) {
-                                popUpTo(newShareChooseMusicRoute) {
+                                popUpTo(newShareRouteSubGraph) {
                                     inclusive = true
                                 }
                             }

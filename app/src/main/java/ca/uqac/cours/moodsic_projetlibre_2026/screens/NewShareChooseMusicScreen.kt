@@ -397,15 +397,17 @@ fun TrackItem(
     selectedTrack: DeezerTrack? = null,
     onTogglePlayTrack: (DeezerTrack) -> Unit = {}
 ){
+    val isSelected = if (selectedTrack != null && track != null)
+        selectedTrack == track
+    else
+        false
+
     TrackPrevisualisation(
         modifier = modifier
             .height(80.dp),
         track = track,
-        isPlaying =
-            if (selectedTrack != null && track != null)
-                selectedTrack == track
-            else
-                false,
+        isPlaying = isSelected,
+        isSelected = isSelected,
         onClickTrackPrevisualisation = onClickTrackPrevisualisation,
         onTogglePlayTrack = {
             if (track != null){
