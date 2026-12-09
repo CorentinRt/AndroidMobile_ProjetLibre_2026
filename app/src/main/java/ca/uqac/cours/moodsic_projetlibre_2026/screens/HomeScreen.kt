@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -225,7 +226,13 @@ fun MapScreen(
                         cameraState
                     )
                 }
-                if (dpOffset != null) MapBubble(dpOffset, vm)
+                if (dpOffset != null) MapBubble(
+                    dpOffset,
+                    vm,
+                    onBubbleClicked = {
+                        onGoToSeeMoodClicked()
+                    }
+                )
             }
 
             Box(
@@ -263,7 +270,7 @@ fun MapScreen(
     }
 }
 @Composable
-fun MapBubble(position: DpOffset, vm : HomeScreenViewModel) {
+fun MapBubble(position: DpOffset, vm : HomeScreenViewModel, onBubbleClicked: () -> Unit) {
     var size by remember { mutableStateOf(IntSize.Zero) }
     val density = LocalDensity.current
 
@@ -297,7 +304,10 @@ fun MapBubble(position: DpOffset, vm : HomeScreenViewModel) {
                         contentDescription = "Photo du mood",
                         modifier = Modifier
                             .width(96.dp)
-                            .height(120.dp),
+                            .height(120.dp)
+                            .clickable{
+                                onBubbleClicked()
+                            },
                         contentScale = ContentScale.Crop,
 
                         loading = {
