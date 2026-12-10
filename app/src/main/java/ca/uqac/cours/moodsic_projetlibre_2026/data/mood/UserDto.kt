@@ -8,6 +8,6 @@ data class UserDto(
     var pseudo : String = "",
     val nb_created_mood : Long? = 0,
     val created_at: String? = null,
-    val profil_picture_url : String? = "",
+    var profil_picture_url : String? = "",
 
     )

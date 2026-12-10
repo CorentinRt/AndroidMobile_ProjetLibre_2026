@@ -2,6 +2,10 @@ package ca.uqac.cours.moodsic_projetlibre_2026.screens
 
 import android.net.Uri
 import android.os.Build
+import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -40,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -90,6 +95,7 @@ fun UserInfosContent(
     modifier: Modifier = Modifier,
     vm : UserInfoViewModel = UserInfoViewModel()
 ){
+
     Column(
         modifier = modifier
             .padding(vertical = 8.dp)
@@ -123,6 +129,16 @@ fun UserMainBanner(
     userPhotoUri: Uri? = null,
     vm : UserInfoViewModel = UserInfoViewModel()
 ){
+    val context = LocalContext.current
+    val photoPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia(),
+        onResult = { uri ->
+            if (uri != null) {
+                vm.selectedImageUri = uri
+                vm.ModifyPdp(context)
+            }
+        }    )
+
     Card(
         modifier = modifier
             .padding(horizontal = 8.dp),
@@ -150,13 +166,24 @@ fun UserMainBanner(
                     .weight(4f)
                     .aspectRatio(1f)
                     .clip(CircleShape)
-                Box(modifier = Modifier.weight(4f)){
+                Box(
+                    modifier = Modifier
+                        .weight(4f)
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    val modifierImage = Modifier
+                        .fillMaxHeight()                                   // hauteur = celle de la Box (donc du weight)
+                        .aspectRatio(1f, matchHeightConstraintsFirst = true) // largeur = hauteur
+                        .clip(CircleShape)
+
                     if (userPhotoUri != null) {
                         AsyncImage(
                             model = userPhotoUri,
                             contentDescription = "User Photo Profile",
                             modifier = modifierImage,
-                            contentScale = ContentScale.Crop
+                            contentScale = ContentScale.Crop,
+                            onError = { Log.e("Coil", "Erreur chargement image", it.result.throwable) }
                         )
                     } else {
                         Image(
@@ -168,11 +195,18 @@ fun UserMainBanner(
                     }
 
                     Button(
-                        onClick = { vm.ModifyPdp() },
-                        modifier = Modifier.align(Alignment.BottomEnd).offset(x = (-30).dp, y = (-6).dp).size(36.dp),
+                        onClick = {
+                            photoPickerLauncher.launch(
+                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                            )
+                        },
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .offset(x = (-30).dp, y = (-6).dp)
+                            .size(36.dp),
                         contentPadding = PaddingValues(0.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.Edit, contentDescription = "Modifier image", modifier = Modifier.size(24.dp))
+                        Icon(Icons.Default.Edit, contentDescription = "Modifier image", modifier = Modifier.size(24.dp))
                     }
                 }
 
