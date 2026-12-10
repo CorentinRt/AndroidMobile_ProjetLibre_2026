@@ -1,6 +1,8 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.viewmodels
 
 import android.net.Uri
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -11,8 +13,10 @@ import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.UserDto
 import ca.uqac.cours.moodsic_projetlibre_2026.repositories.UserRepository
 import io.github.jan.supabase.auth.auth
-import io.ktor.util.collections.getValue
 import kotlinx.coroutines.launch
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
+
 
 class UserInfoViewModel : ViewModel() {
 
@@ -43,4 +47,21 @@ class UserInfoViewModel : ViewModel() {
             }
         }
     }
+
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun formatDate(createdAt: String?): String? {
+        if (createdAt == null) return null
+        return try {
+            OffsetDateTime.parse(createdAt)
+                .toLocalDate()
+                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+
+
+
 }

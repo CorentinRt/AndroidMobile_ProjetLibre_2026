@@ -1,6 +1,8 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.screens
 
 import android.net.Uri
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,6 +47,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.HomeScreenViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.UserInfoViewModel
 import coil.compose.AsyncImage
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun UserInfosScreen(
     modifier: Modifier = Modifier,
@@ -64,6 +67,7 @@ fun UserInfosScreen(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true)
 @Composable
 fun UserInfosScreenPreview(){
@@ -73,6 +77,7 @@ fun UserInfosScreenPreview(){
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true)
 @Composable
 fun UserInfosContent(
@@ -99,7 +104,7 @@ fun UserInfosContent(
                 .fillMaxWidth()
                 .weight(1f),
             moodCreatedCount = vm.user?.nb_created_mood,
-            accountCreatedDate = vm.user?.created_at
+            accountCreatedDate = vm.formatDate(vm.user?.created_at)
         )
     }
 }

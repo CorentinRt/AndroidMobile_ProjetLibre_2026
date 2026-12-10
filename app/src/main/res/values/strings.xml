@@ -23,7 +23,7 @@
     <string name="choose_music_cantgettitleerror">Aucun résultat...</string>
 
     // User Infos Screen
-    <string name="user_infos_screen_stats_account_creation">Membre depuis</string>
+    <string name="user_infos_screen_stats_account_creation">Membre depuis : </string>
     <string name="user_infos_screen_stats_mood_count">Moods créés</string>
     <string name="validate">Valider</string>
     <string name="cancel">Annuler</string>

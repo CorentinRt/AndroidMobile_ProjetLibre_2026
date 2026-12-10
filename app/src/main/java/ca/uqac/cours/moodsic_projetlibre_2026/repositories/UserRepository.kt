@@ -14,7 +14,7 @@ class UserRepository {
 
     suspend fun getUser(id: String?) : UserDto? {
         if (id == null) return null
-       return SupabaseClientProvider.client.from("Users").select(columns = Columns.list("id" , "pseudo" , "nb_created_mood", "profil_picture_url") )
+       return SupabaseClientProvider.client.from("Users").select(columns = Columns.list("id" , "pseudo" , "nb_created_mood", "created_at" , "profil_picture_url") )
         {
             filter {
                 eq("id", id)
