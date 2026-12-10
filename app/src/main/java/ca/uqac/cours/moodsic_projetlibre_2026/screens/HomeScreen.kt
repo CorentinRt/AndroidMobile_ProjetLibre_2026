@@ -68,7 +68,7 @@ import org.maplibre.compose.style.BaseStyle
 import org.maplibre.compose.util.ClickResult
 import org.maplibre.spatialk.geojson.Position
 import androidx.compose.material.icons.filled.MusicNote
-
+import androidx.compose.material.icons.filled.Person
 
 
 @Composable
@@ -227,8 +227,16 @@ fun MapScreen(
                 CircleLayer(
                     id = "user-layer",
                     source = userSource,
-                    radius = const(8.dp),
+                    radius = const(10.dp),
                     color = const(Color(0xFF6D3B47))    // purple
+                )
+
+                SymbolLayer(
+                    id = "character-user-layer",
+                    source = userSource,
+                    iconImage = image(rememberVectorPainter(Icons.Default.Person)),
+                    iconSize = const(0.8f),
+                    iconAllowOverlap = const(true),
                 )
             }
         }
