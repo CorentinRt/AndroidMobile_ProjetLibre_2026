@@ -1,6 +1,7 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.screens
 
 import android.Manifest
+import android.graphics.drawable.Icon
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,7 +20,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,6 +35,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -51,7 +56,9 @@ import kotlinx.coroutines.flow.debounce
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.rememberCameraState
 import org.maplibre.compose.expressions.dsl.const
+import org.maplibre.compose.expressions.dsl.image
 import org.maplibre.compose.layers.CircleLayer
+import org.maplibre.compose.layers.SymbolLayer
 import org.maplibre.compose.location.rememberDefaultLocationProvider
 import org.maplibre.compose.location.rememberUserLocationState
 import org.maplibre.compose.map.MaplibreMap
@@ -60,6 +67,8 @@ import org.maplibre.compose.sources.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.compose.util.ClickResult
 import org.maplibre.spatialk.geojson.Position
+import androidx.compose.material.icons.filled.MusicNote
+
 
 
 @Composable
@@ -187,22 +196,33 @@ fun MapScreen(
                 val userSource = rememberGeoJsonSource(data = GeoJsonData.JsonString(userGeoJson))
 
                 //Cercle invisible pr cliquer + gros que le bouton
+
                 CircleLayer(
                     id = "musics-hitbox-layer",
                     source = source,
-                    radius = const(24.dp),
+                    radius = const(26.dp),
                     color = const(Color.Transparent),
                     onClick = { features ->
                         vm.onMusicCliked(features.firstOrNull())
                     }
                 )
 
+
                 CircleLayer(
                     id = "musics-layer",
                     source = source,
-                    radius = const(8.dp),
+                    radius = const(12.dp),
                     color = const(Color(0xFFBA2C73))    // flashy Rose
                 )
+
+                SymbolLayer(
+                    id = "musics-icon-layer",
+                    source = source,
+                    iconImage = image(rememberVectorPainter(Icons.Default.MusicNote)),
+                    iconSize = const(1f),
+                    iconAllowOverlap = const(true),
+                )
+
 
                 CircleLayer(
                     id = "user-layer",
