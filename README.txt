@@ -3,6 +3,8 @@ Clé et Url SupaBase à ajouter à local.properties :
 
 SUPABASE_URL=https://ihezxkaqcmgviaddbcbi.supabase.co
 SUPABASE_ANON_KEY=sb_publishable_KiqK7y0tOUL5sJzvtes7zg_ytP65faj
+GOOGLE_WEB_CLIENT_ID=353147299855-8spurem7s6ru1jml73necne60b3i8tfn.apps.googleusercontent.com
+
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -69,3 +71,8 @@ L'affichage de l'utilisateur fonctionne de manière identique à celle des musiq
 La position de l'utilisateur est régulièrement enregistrée en local, permettant au démarrage de l'application de le positionner en attendant les données géographiques.
 
 ----------------------------------------------------
+
+Enregistrement via google :
+
+On demande d'afficher tous les comptes google du téléphone pour que l'utilisateur puisse sélectionner en utilisant l'identifiant fourni pour le client web qu'il nous a fourni. Une fois la réponse reçue on affiche on va extraire un token qui sera envoyée à supabase pour qu'il laisse passer la requete. 
+Enfin si l'utilisateur avait déjà un compte on le connecte sinon on crée un user dans la base de donnée à partir de l'id qui lui a automatiquement été assignée dans la table d'authentification 
