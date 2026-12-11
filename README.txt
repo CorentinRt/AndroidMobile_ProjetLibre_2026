@@ -53,7 +53,19 @@ Nous envoyons ensuite la photo converties en bytes sur le storage de SupaBase (c
 C'est aussi à ce moment que nous récupérons la localisation de l'utilisateur qui sera ensuite envoyé sur SupaBase avec le reste des informations du Mood.
 
 ----------------------------------------------------
+Map :
 
+La map se base sur MapLibre une api open source. 
+Fonctionnement :
+Affichage des musiques enregistrées :
+A chaque déplacement de caméra, la position maximal de chaque point cardinal est calculée. A partir d'elle, et en rajoutant un marge, on importe les musiques qui se trouvent dans la zone visible à l'écran depuis supabase.
+Pour les afficher on crée un json, qu'on utilise pour créer une source qu'on fournit à un layer qui se charge ainsi de dessiner pour chaque coordonnées de musique un cercle.
+Afin d'avoir une icon de musique sur ces cercles on fournit en réalité cette source à un symbole layer également.
+Enfin, afin qu'il soit + aisé de cliquer sur une source de musique on crée un layer de cercle invisible + large que les cercles affichés qui serviront de boutons.
 
+Affichage utilisateur :
+Pour obtenir la position de l'utilisateur, on lance à l'obtention de la permission la fonction getPosition qui crée un callback, appelant toutes les 2 secondes une requête pour obtenir la position et on replace l'utilisateur selon le résultat. On met une tolérance de 1m50 pour éviter de décaler l'utilisateur de quelques centimètres à chaque recomposition de l'écran
+L'affichage de l'utilisateur fonctionne de manière identique à celle des musiques mais avec une autre couleur, un symbole de personnage et pas de bouton invisible.
+La position de l'utilisateur est régulièrement enregistrée en local, permettant au démarrage de l'application de le positionner en attendant les données géographiques.
 
 ----------------------------------------------------
