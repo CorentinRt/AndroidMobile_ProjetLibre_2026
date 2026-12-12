@@ -41,7 +41,6 @@ class RegisterViewModel : ViewModel() {
         private set
 
     fun signUp(emailSaisi: String, mdpSaisi: String, onGoToHome: () -> Unit) {
-        Log.d("AUTH", "signUp cliqué, email=$emailSaisi, mdp=$mdpSaisi")
         viewModelScope.launch {
             isLoading = true
             errorMessage = null
@@ -51,8 +50,8 @@ class RegisterViewModel : ViewModel() {
                     email = emailSaisi
                     password = mdpSaisi
                 }
-                createUserIfNeeded()
 
+                createUserIfNeeded()
                 isLoggedIn = true
                 onGoToHome()
             }
@@ -79,6 +78,7 @@ class RegisterViewModel : ViewModel() {
                 }
 
                 isLoggedIn = true
+                createUserIfNeeded()
                 onGoToHome()
             }
             catch (e: Exception) {

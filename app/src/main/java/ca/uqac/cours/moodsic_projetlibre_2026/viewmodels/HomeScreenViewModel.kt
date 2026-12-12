@@ -163,11 +163,6 @@ class HomeScreenViewModel(application: Application) : AndroidViewModel(applicati
         return ClickResult.Consume
     }
 
-    //== A partir de là, j'ai vbe code ça, il est 3h
-    //Le prob c'est que les liens preview periment après 24h, donc faut reformer une url
-    //à partir de celle qu'on avait et clairement aps les connaissances pour faire ça là
-    //Je reviens clean ça ensuite mais là, je dois dormir et au moins ça marche pour les test de demain ^^'
-
     fun GetScreenPositionWithWorldPosition(position : Position, cameraState : CameraState) : DpOffset? {
         return cameraState.projection?.screenLocationFromPosition(Position(longitude = position.longitude, latitude = position.latitude))
     }
