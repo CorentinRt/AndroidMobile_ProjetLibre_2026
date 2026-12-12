@@ -7,6 +7,7 @@ import ca.uqac.cours.moodsic_projetlibre_2026.data.SupabaseClientProvider
 import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodDto
 import ca.uqac.cours.moodsic_projetlibre_2026.data.mood.MoodLocation
 import ca.uqac.cours.moodsic_projetlibre_2026.deezer.DeezerTrack
+import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +36,7 @@ class MoodRepository(
 
         val mood = MoodDto(
             id = null,
+            user_id = SupabaseClientProvider.client.auth.currentUserOrNull()?.id ?: "",
             photo_url = fileName,
             track_id = track.id,
             track_title = track.title,

@@ -31,8 +31,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
+import androidx.lifecycle.ViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.components.ScaffoldApp
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.NewShareMusicPlayerViewModel
+import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.SeeMoodVm
 import coil.compose.AsyncImage
 
 @Composable
@@ -44,13 +46,19 @@ fun SeeMoodScreen(
     track_id: Long? = null,
     albumCover: String = "",
     photoString: String? = null,
-    userName: String = "UserName",
     userPhotoString: String? = null,
-    newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel
+    newShareMusicPlayerViewModel: NewShareMusicPlayerViewModel,
+    userid : String = "",
+    vm : SeeMoodVm
 ) {
     LaunchedEffect(track_id) {
         newShareMusicPlayerViewModel.fetchUrlAndLoadAndPlay(track_id)
     }
+    LaunchedEffect(Unit) {
+        vm.userId = userid
+        vm.getUser()
+    }
+
 
     SeeMoodContent(
         modifier = modifier,
@@ -59,7 +67,6 @@ fun SeeMoodScreen(
         title = title,
         albumCover = albumCover,
         photoString = photoString,
-        userName = userName,
         userPhotoString = userPhotoString,
         onTogglePlayTrack = {
             if (!previewUrl.isNullOrBlank()) {
@@ -70,7 +77,8 @@ fun SeeMoodScreen(
                 }
             }
         },
-        isFetchingTrack = newShareMusicPlayerViewModel.isFetchingTrack
+        isFetchingTrack = newShareMusicPlayerViewModel.isFetchingTrack,
+        vm = vm
     )
 }
 
@@ -94,9 +102,9 @@ fun SeeMoodContent(
     title: String = "None Track",
     albumCover: String = "",
     photoString: String? = null,
-    userName: String = "UserName",
     userPhotoString: String? = null,
-    isFetchingTrack: Boolean = false
+    isFetchingTrack: Boolean = false,
+    vm : SeeMoodVm = SeeMoodVm()
 ){
     if (isFetchingTrack){
         Column(
@@ -133,7 +141,7 @@ fun SeeMoodContent(
                         .fillMaxWidth()
                         .height(60.dp),
                     userPhotoUri = if (userPhotoString != null) userPhotoString.toUri() else null,
-                    userName = userName
+                    userName = vm.user?.pseudo ?: "unknown"
                 )
 
                 Box(

@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class MoodDto(
     val id : String? = null,
+    val user_id : String? = null,
     val photo_url: String,
     val track_id: Long?,
     val track_title: String,

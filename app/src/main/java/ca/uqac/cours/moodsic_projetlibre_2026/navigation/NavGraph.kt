@@ -1,6 +1,8 @@
 package ca.uqac.cours.moodsic_projetlibre_2026.navigation
 
 import android.content.Context
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -36,10 +38,12 @@ import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.HomeScreenViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.NewShareGlobalViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.NewShareMusicPlayerViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.RegisterViewModel
+import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.SeeMoodVm
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.UploadMoodViewModel
 import ca.uqac.cours.moodsic_projetlibre_2026.viewmodels.UserInfoViewModel
 import io.github.jan.supabase.storage.storage
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true)
 @Composable
 fun MoodSicApp(
@@ -170,6 +174,8 @@ fun MoodSicApp(
                     )
                 }
 
+                var seeMood : SeeMoodVm = SeeMoodVm()
+
                 composable(seeMoodRoute){ backStackEntry ->
 
                     val seeMoodEntry = remember(backStackEntry) {
@@ -198,10 +204,13 @@ fun MoodSicApp(
                     var title = "None Title"
                     var artistName = "None Name"
                     var albumCover = ""
+                    var userid: String = ""
+
 
                     if (homeScreenViewModel.musicShown != null){
                         title = homeScreenViewModel.musicShown!!.track_title
                         artistName = homeScreenViewModel.musicShown!!.artist_name
+                        userid = homeScreenViewModel.musicShown?.user_id ?: ""
 
                         if (homeScreenViewModel.musicShown!!.album_cover_url != null){
                             albumCover = homeScreenViewModel.musicShown!!.album_cover_url.toString()
@@ -215,7 +224,9 @@ fun MoodSicApp(
                         albumCover = albumCover,
                         previewUrl = homeScreenViewModel.musicShown?.preview_url,
                         track_id = homeScreenViewModel.musicShown?.track_id,
-                        newShareMusicPlayerViewModel = musicPlayerViewModel
+                        newShareMusicPlayerViewModel = musicPlayerViewModel,
+                        userid = userid,
+                        vm = seeMood
                     )
                 }
             }
